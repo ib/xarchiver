@@ -553,8 +553,7 @@ void xa_set_extract_dialog_options (ExtractDialog *extract_dialog, gint selected
 				g_free(archive_dir_utf8);
 			}
 
-			archive->destination_path = g_strdup(archive_dir);
-			g_free(archive_dir);
+			archive->destination_path = archive_dir;
 		}
 	}
 	gtk_entry_set_text(GTK_ENTRY(extract_dialog->destination_path_entry), archive->destination_path);
