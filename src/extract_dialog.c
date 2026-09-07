@@ -538,17 +538,17 @@ void xa_set_extract_dialog_options (ExtractDialog *extract_dialog, gint selected
 		if (!gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(prefs_window->extract_same_dir)))
 			archive_dir = gtk_combo_box_text_get_active_text(GTK_COMBO_BOX_TEXT(prefs_window->preferred_extract_dir));
 
-			if (!archive_dir || !*archive_dir)
-			{
-				gchar *dirname;
+		if (!archive_dir || !*archive_dir)
+		{
+			gchar *dirname;
 
-				g_free(archive_dir);
-				dirname = g_path_get_dirname(archive->path[0]);
-				archive_dir = g_filename_display_name(dirname);
-				g_free(dirname);
-			}
+			g_free(archive_dir);
+			dirname = g_path_get_dirname(archive->path[0]);
+			archive_dir = g_filename_display_name(dirname);
+			g_free(dirname);
+		}
 
-			archive->destination_path = archive_dir;
+		archive->destination_path = archive_dir;
 	}
 	gtk_entry_set_text(GTK_ENTRY(extract_dialog->destination_path_entry), archive->destination_path);
 	gtk_entry_set_text(GTK_ENTRY(extract_dialog->password_entry), archive->password ? archive->password : "");
