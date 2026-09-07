@@ -992,8 +992,7 @@ run:
 		xa_show_message_dialog (GTK_WINDOW (xa_main_window),GTK_DIALOG_MODAL,GTK_MESSAGE_ERROR,GTK_BUTTONS_OK,_("Some errors occurred:"),output->str );
 
 	g_string_free(output,TRUE);
-	if (dest_path != NULL)
-		g_free(dest_path);
+	g_free(dest_path);
 
 	xa_multi_extract_dialog_clear(multi_extract);
 }
