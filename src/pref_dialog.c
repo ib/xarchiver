@@ -845,6 +845,7 @@ void xa_prefs_load_options (PrefsDialog *prefs_dialog)
 
 void xa_prefs_adapt_options (PrefsDialog *prefs_dialog)
 {
+	/* initial setting for the preferred compressor */
 	gint index = 0;
 
 	xa_combo_box_text_append_compressor_types(GTK_COMBO_BOX_TEXT(prefs_dialog->preferred_format));
