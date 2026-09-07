@@ -77,6 +77,8 @@ static void xa_open_with_dialog_expander_expanded (GObject *object, GParamSpec *
 
 		if (cmd && *cmd)
 			gtk_entry_set_text(GTK_ENTRY(data->custom_command_entry), cmd);
+
+		g_free(cmd);
 	}
 }
 
