@@ -2041,7 +2041,7 @@ void xa_archive_properties (GtkMenuItem *menuitem,gpointer user_data)
     gtk_label_set_text(GTK_LABEL(name_data), dummy_string);
     g_free(dummy_string);
     /* Path */
-    dummy_string = xa_remove_level_from_path(archive[idx]->path[0]);
+    dummy_string = g_path_get_dirname(archive[idx]->path[0]);
     if (strlen(dummy_string) == 0 || strcmp(dummy_string,"..") == 0 || strcmp(dummy_string,".") == 0)
 		text = g_filename_display_name (g_get_current_dir());
     else

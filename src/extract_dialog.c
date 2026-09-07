@@ -233,7 +233,7 @@ static gchar *xa_multi_extract_one_archive (MultiExtractDialog *multi_extract, g
 			_filename = g_strndup(filename,(_filename-filename));
 		else
 			_filename = filename;
-		dest_path	= xa_remove_level_from_path(_filename);
+		dest_path	= g_path_get_dirname(_filename);
 		dirname = g_path_get_basename(_filename);
 		new_path	= g_strconcat(dest_path,"/",dirname,NULL);
 		g_free(dirname);
@@ -893,7 +893,7 @@ void xa_multi_extract_dialog_add_file (gchar *file_path, MultiExtractDialog *mul
 
 	stat (file_path,&my_stat);
 	file_size = my_stat.st_size;
-	path = xa_remove_level_from_path(file_path);
+	path = g_path_get_dirname(file_path);
 	path_utf8 = g_filename_display_name(path);
 	file_utf8 = g_filename_display_basename(file_path);
 	gtk_list_store_append(multi_extract->liststore, &iter);
