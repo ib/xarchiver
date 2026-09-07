@@ -535,11 +535,11 @@ void xa_set_extract_dialog_options (ExtractDialog *extract_dialog, gint selected
 	{
 		if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(prefs_window->extract_same_dir)))
 		{
-			gchar *dirname_utf8 = g_path_get_dirname(archive->path[0]);
-			gchar *dirname = g_filename_display_name(dirname_utf8);
-			archive->destination_path = g_strdup(dirname);
-			g_free(dirname);
+			gchar *dirname = g_path_get_dirname(archive->path[0]);
+			gchar *dirname_utf8 = g_filename_display_name(dirname);
+			archive->destination_path = g_strdup(dirname_utf8);
 			g_free(dirname_utf8);
+			g_free(dirname);
 		}
 		else
 		{

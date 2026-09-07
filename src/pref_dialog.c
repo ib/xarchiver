@@ -74,7 +74,7 @@ static void xa_prefs_combo_changed (GtkComboBox *widget, gpointer data)
 	}
 }
 
-static void xa_prefs_extract_same_dir_toggle (GtkToggleButton *button, PrefsDialog *prefs_dialog)
+static void xa_prefs_extract_same_dir_toggled (GtkToggleButton *button, PrefsDialog *prefs_dialog)
 {
 	gtk_widget_set_sensitive(prefs_dialog->preferred_extract_dir, !gtk_toggle_button_get_active(button));
 }
@@ -103,9 +103,9 @@ static void xa_prefs_dialog_set_default_options (PrefsDialog *prefs_dialog)
 	gtk_combo_box_set_active(GTK_COMBO_BOX(prefs_dialog->preferred_custom_cmd), 0);
 	gtk_combo_box_set_active(GTK_COMBO_BOX(prefs_dialog->preferred_temp_dir), 0);
 	gtk_combo_box_set_active(GTK_COMBO_BOX(prefs_dialog->preferred_extract_dir), 0);
+	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(prefs_dialog->extract_same_dir), FALSE);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(prefs_dialog->save_geometry), FALSE);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(prefs_dialog->allow_sub_dir), FALSE);
-	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(prefs_dialog->extract_same_dir), FALSE);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(prefs_dialog->extended_dnd), g_getenv("WAYLAND_DISPLAY") != NULL);
 	/* Set the default options in the extract dialog */
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(extract_window->ensure_directory), TRUE);
@@ -413,7 +413,7 @@ PrefsDialog *xa_create_prefs_dialog ()
 	gtk_table_attach(GTK_TABLE(table), prefs_dialog->extract_same_dir,
 	                 1, 2, 7, 8, GTK_EXPAND | GTK_FILL, GTK_SHRINK, 0, 0);
 	gtk_button_set_focus_on_click(GTK_BUTTON(prefs_dialog->extract_same_dir), FALSE);
-	g_signal_connect(prefs_dialog->extract_same_dir, "toggled", G_CALLBACK(xa_prefs_extract_same_dir_toggle), prefs_dialog);
+	g_signal_connect(prefs_dialog->extract_same_dir, "toggled", G_CALLBACK(xa_prefs_extract_same_dir_toggled), prefs_dialog);
 
 	prefs_dialog->save_geometry = gtk_check_button_new_with_mnemonic(_("Save window geometry"));
 	gtk_table_attach(GTK_TABLE(table), prefs_dialog->save_geometry,
@@ -518,8 +518,8 @@ void xa_prefs_save_options (PrefsDialog *prefs_dialog, const char *filename)
 		g_key_file_set_string (xa_key_file,PACKAGE,"preferred_extract_dir",value);
 		g_free(value);
 	}
-	g_key_file_set_boolean(xa_key_file, PACKAGE, "allow_sub_dir", gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(prefs_dialog->allow_sub_dir)));
 	g_key_file_set_boolean(xa_key_file, PACKAGE, "extract_same_dir", gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(prefs_dialog->extract_same_dir)));
+	g_key_file_set_boolean(xa_key_file, PACKAGE, "allow_sub_dir", gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(prefs_dialog->allow_sub_dir)));
 	g_key_file_set_boolean(xa_key_file, PACKAGE, "extended_dnd", gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(prefs_dialog->extended_dnd)));
 
 	if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(prefs_dialog->save_geometry)))
@@ -683,8 +683,8 @@ void xa_prefs_load_options (PrefsDialog *prefs_dialog)
 			error = NULL;
 		}
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(prefs_dialog->show_toolbar), toolbar);
-		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(prefs_dialog->allow_sub_dir), g_key_file_get_boolean(xa_key_file, PACKAGE, "allow_sub_dir", NULL));
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(prefs_dialog->extract_same_dir), g_key_file_get_boolean(xa_key_file, PACKAGE, "extract_same_dir", NULL));
+		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(prefs_dialog->allow_sub_dir), g_key_file_get_boolean(xa_key_file, PACKAGE, "allow_sub_dir", NULL));
 		extdnd = g_key_file_get_boolean(xa_key_file, PACKAGE, "extended_dnd", &error);
 		if (error)
 		{
