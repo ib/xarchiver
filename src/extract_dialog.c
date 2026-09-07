@@ -545,12 +545,12 @@ void xa_set_extract_dialog_options (ExtractDialog *extract_dialog, gint selected
 
 			if (!archive_dir || !*archive_dir)
 			{
-				gchar *archive_dir_utf8;
+				gchar *dirname;
 
 				g_free(archive_dir);
-				archive_dir_utf8 = g_filename_display_name(archive->path[0]);
-				archive_dir = xa_remove_level_from_path(archive_dir_utf8);
-				g_free(archive_dir_utf8);
+				dirname = g_path_get_dirname(archive->path[0]);
+				archive_dir = g_filename_display_name(dirname);
+				g_free(dirname);
 			}
 
 			archive->destination_path = archive_dir;
