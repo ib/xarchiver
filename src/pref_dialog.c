@@ -866,6 +866,9 @@ void xa_prefs_adapt_options (PrefsDialog *prefs_dialog)
 	gtk_combo_box_set_active(GTK_COMBO_BOX(prefs_dialog->preferred_format), index);
 
 	g_free(preferred_format);
+
+	/* initial setting of the radio button in the multi-extraction dialog */
+	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(multi_extract_window->extract_dirs), gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(prefs_dialog->extract_same_dir)));
 }
 
 void xa_prefs_apply_options (PrefsDialog *prefs_dialog)

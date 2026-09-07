@@ -794,9 +794,9 @@ MultiExtractDialog *xa_create_multi_extract_dialog ()
 	gtk_box_pack_start(GTK_BOX(hbox2), multi_extract->destination_path_entry, TRUE, TRUE, 0);
 	gtk_entry_set_activates_default(GTK_ENTRY(multi_extract->destination_path_entry), TRUE);
 
-	button = gtk_radio_button_new_with_mnemonic(group, _("Extract to directories with archive names"));
-	gtk_box_pack_start(GTK_BOX(vbox), button, TRUE, FALSE, 0);
-	gtk_button_set_focus_on_click(GTK_BUTTON(button), FALSE);
+	multi_extract->extract_dirs = gtk_radio_button_new_with_mnemonic(group, _("Extract to directories with archive names"));
+	gtk_box_pack_start(GTK_BOX(vbox), multi_extract->extract_dirs, TRUE, FALSE, 0);
+	gtk_button_set_focus_on_click(GTK_BUTTON(multi_extract->extract_dirs), FALSE);
 
 	frame = gtk_frame_new(_("Options"));
 	gtk_box_pack_start(GTK_BOX(hbox), frame, TRUE, TRUE, 0);

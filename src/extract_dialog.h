@@ -52,6 +52,7 @@ typedef struct MultiExtractDialog
 	GtkWidget *remove;
 	GtkWidget *extract_to;
 	GtkWidget *destination_path_entry;
+	GtkWidget *extract_dirs;
 	GtkWidget *overwrite;
 	GtkWidget *full_path;
 	GtkListStore *liststore;
