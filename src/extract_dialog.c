@@ -944,9 +944,10 @@ run:
 	if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(multi_extract->extract_to)))
 	{
 		dest_path = g_filename_from_utf8(gtk_entry_get_text(GTK_ENTRY(multi_extract->destination_path_entry)), -1, NULL, NULL, NULL);
-		if (strlen(dest_path)== 0)
+		if (!dest_path || !*dest_path)
 		{
 			xa_show_message_dialog (GTK_WINDOW (xa_main_window),GTK_DIALOG_MODAL,GTK_MESSAGE_ERROR,GTK_BUTTONS_OK,_("You missed where to extract the files!"),_("Please fill the \"Extract to\" field!"));
+			g_free(dest_path);
 			goto run;
 		}
 	}
