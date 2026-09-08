@@ -1869,6 +1869,9 @@ ArchiveType xa_detect_archive_type (const gchar *filename)
 		xa.type = XARCHIVETYPE_XZ;
 	else if (memcmp(magic, "PK" "\x03\x04", 4) == 0 ||
 	         memcmp(magic, "PK" "\x05\x06", 4) == 0 ||
+	         /* spanned archive markers, followed by a regular signature */
+	         memcmp(magic, "PK" "\x07\x08", 4) == 0 ||
+	         memcmp(magic, "PK00", 4) == 0 ||
 	         memcmp(magic + 4, "PK" "\x01\x02", 4) == 0)
 	{
 		xa.type = XARCHIVETYPE_ZIP;
