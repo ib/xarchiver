@@ -1,0 +1,1433 @@
+# Korean translation for xarchiver.
+# Copyright (C) 2026 the xarchiver authors.
+# This file is distributed under the same license as the xarchiver package.
+# Otrona <otrona@slitaz.org>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: xarchiver\n"
+"Report-Msgid-Bugs-To: https://github.com/ib/xarchiver/issues\n"
+"POT-Creation-Date: 2025-08-01 17:51+0200\n"
+"PO-Revision-Date: 2026-12-01 13:15+0900\n"
+"Last-Translator: Otrona <otrona@slitaz.org>\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: ../src/window.c
+#, c-format
+msgid ""
+"\n"
+"Name: "
+msgstr ""
+"\n"
+"이름: "
+
+#: ../src/new_dialog.c
+#, c-format
+msgid "\"%s\" is already open!"
+msgstr "\"%s\"은(는) 이미 열려 있습니다!"
+
+#: ../src/window.c
+#, c-format
+msgid "%d dir %s (%s)"
+msgid_plural "%d dirs %s (%s)"
+msgstr[0] "폴더 %d개 %s (%s)"
+
+#: ../src/window.c
+#, c-format
+msgid "%d file"
+msgid_plural "%d files"
+msgstr[0] "파일 %d개"
+
+#: ../src/window.c
+#, c-format
+msgid "%d file %s (%s)"
+msgid_plural "%d files %s (%s)"
+msgstr[0] "파일 %d개 %s (%s)"
+
+#: ../src/add_dialog.c
+#, c-format
+msgid ""
+"%hu is least compression\n"
+"%hu is default compression\n"
+"%hu is best compression"
+msgstr ""
+"%hu: 가장 낮은 압축\n"
+"%hu: 기본 압축\n"
+"%hu: 가장 높은 압축"
+
+#: ../src/pref_dialog.c
+msgid "/tmp"
+msgstr "/tmp"
+
+#: ../src/interface.c
+msgid "<span weight='bold' size='larger'>Enter password for:</span>"
+msgstr "<span weight='bold' size='larger'>비밀번호를 입력할 파일:</span>"
+
+#: ../src/interface.c
+msgid "<span weight='bold' size='larger'>Password required for:</span>"
+msgstr "<span weight='bold' size='larger'>비밀번호가 필요한 파일:</span>"
+
+#: ../src/window.c
+#, c-format
+msgid "<th>Files:</th>"
+msgstr "<th>파일:</th>"
+
+#: ../src/window.c
+#, c-format
+msgid "<th>Size:</th>"
+msgstr "<th>크기:</th>"
+
+#: ../src/window.c
+msgid "A GTK+ only lightweight archive manager"
+msgstr "GTK+만 쓰는 가벼운 압축 파일 관리자"
+
+#: ../src/interface.c
+msgid "A_ction"
+msgstr "작업(_C)"
+
+#: ../src/interface.c
+msgid "A_dd"
+msgstr "추가(_D)"
+
+#: ../src/add_dialog.c
+msgid "Actions"
+msgstr "작업"
+
+#: ../src/interface.c
+msgid "Add"
+msgstr "추가"
+
+#: ../src/add_dialog.c ../src/interface.c
+msgid "Add files"
+msgstr "파일 추가"
+
+#: ../src/main.c
+msgid ""
+"Add the given files by asking the name of\n"
+"                                     the archive and quit"
+msgstr ""
+"압축 파일 이름을 묻고 주어진 파일을 추가한 뒤\n"
+"                                     끝내기"
+
+#: ../src/main.c
+msgid ""
+"Add to archive by asking which files and\n"
+"                                     quit"
+msgstr ""
+"추가할 파일을 묻고 압축 파일에 추가한 뒤\n"
+"                                     끝내기"
+
+#: ../src/window.c
+msgid "Adding files to archive, please wait..."
+msgstr "압축 파일에 파일을 추가하는 중입니다. 잠시 기다리세요..."
+
+#: ../src/interface.c
+msgid "Adding to archive:"
+msgstr "압축 파일에 추가하는 중:"
+
+#: ../src/pref_dialog.c
+msgid "Advanced"
+msgstr "고급"
+
+#: ../src/pref_dialog.c
+msgid "Advanced incremental search (requires restart)"
+msgstr "고급 점진적 검색 (다시 시작해야 적용)"
+
+#: ../src/extract_dialog.c ../src/new_dialog.c ../src/window.c
+msgid "All files"
+msgstr "모든 파일"
+
+#: ../src/pref_dialog.c
+msgid "Allow subdirs with clipboard and drag-and-drop"
+msgstr "클립보드와 끌어서 놓기에서 하위 폴더 허용"
+
+#: ../src/window.c
+msgid "An error occurred while accessing the archive:"
+msgstr "압축 파일에 접근하는 중 오류가 발생했습니다:"
+
+#: ../src/add_dialog.c ../src/main.c ../src/window.c
+msgid "An error occurred!"
+msgstr "오류가 발생했습니다!"
+
+#: ../src/extract_dialog.c ../src/pref_dialog.c
+msgid "Archive"
+msgstr "압축 파일"
+
+#: ../src/interface.c
+msgid "Archive Properties"
+msgstr "압축 파일 속성"
+
+#: ../src/interface.c
+msgid "Archive _comment"
+msgstr "압축 파일 주석(_C)"
+
+#: ../src/window.c
+#, c-format
+msgid "Archive content:\n"
+msgstr "압축 파일 내용:\n"
+
+#: ../src/window.c
+msgid "Archive format is not recognized!"
+msgstr "압축 파일 형식을 알 수 없습니다!"
+
+#: ../xarchiver.desktop.in.h
+msgid "Archive manager"
+msgstr "압축 파일 관리자"
+
+#: ../src/interface.c
+msgid "Archive tree"
+msgstr "압축 파일 트리"
+
+#: ../src/pref_dialog.c
+msgid ""
+"Archive tree nodes already expand when the node name is selected by mouse "
+"click or keyboard shortcut."
+msgstr ""
+"마우스 클릭이나 단축키로 항목 이름을 선택하기만 해도 압축 파일 트리의 항목이 "
+"펼쳐집니다."
+
+#: ../src/new_dialog.c
+msgid "Archive type:"
+msgstr "압축 파일 형식:"
+
+#: ../src/interface.c
+msgid "Archiver executable:"
+msgstr "압축 프로그램 실행 파일:"
+
+#: ../src/window.c
+msgid "Archiver output"
+msgstr "압축 프로그램 출력"
+
+#: ../src/window.c
+msgid "Are you sure you want to do this?"
+msgstr "정말 진행할까요?"
+
+#: ../src/7zip.c ../src/arj.c ../src/rar.c
+msgid "Attributes"
+msgstr "속성"
+
+#: ../src/pref_dialog.c
+msgid "Automatically expand archive tree nodes on selection"
+msgstr "선택하면 압축 파일 트리 항목 자동으로 펼치기"
+
+#: ../src/interface.c
+msgid "Back"
+msgstr "뒤로"
+
+#: ../src/open-with-dlg.c
+msgid "Browse"
+msgstr "찾아보기"
+
+#: ../src/add_dialog.c ../src/main.c
+msgid "Can't add files to the archive:"
+msgstr "압축 파일에 파일을 추가할 수 없습니다:"
+
+#: ../src/main.c
+msgid "Can't allocate memory for the archive structure!"
+msgstr "압축 파일 구조에 쓸 메모리를 할당할 수 없습니다!"
+
+#: ../src/window.c
+msgid "Can't allocate memory for the archive structure:"
+msgstr "압축 파일 구조에 쓸 메모리를 할당할 수 없습니다:"
+
+#: ../src/window.c
+msgid "Can't convert the archive to self-extracting:"
+msgstr "압축 파일을 자동 압축 풀림 파일로 바꿀 수 없습니다:"
+
+#: ../src/new_dialog.c
+msgid "Can't create a new archive:"
+msgstr "새 압축 파일을 만들 수 없습니다:"
+
+#: ../src/extract_dialog.c ../src/main.c
+msgid "Can't create directory!"
+msgstr "폴더를 만들 수 없습니다!"
+
+#: ../src/archive.c
+msgid "Can't create temporary directory:"
+msgstr "임시 폴더를 만들 수 없습니다:"
+
+#: ../src/extract_dialog.c ../src/main.c ../src/window.c
+msgid "Can't extract files from the archive:"
+msgstr "압축 파일에서 파일을 풀 수 없습니다:"
+
+#: ../src/rpm.c
+msgid "Can't fseek in file:"
+msgstr "파일에서 fseek를 할 수 없습니다:"
+
+#: ../src/rpm.c
+msgid "Can't fseek to position 104:"
+msgstr "104번 위치로 fseek를 할 수 없습니다:"
+
+#: ../src/extract_dialog.c
+msgid "Can't multi-extract archives:"
+msgstr "여러 압축 파일을 한꺼번에 풀 수 없습니다:"
+
+#: ../src/rpm.c
+#, c-format
+msgid "Can't open RPM file \"%s\":"
+msgstr "RPM 파일 \"%s\"을(를) 열 수 없습니다:"
+
+#: ../src/window.c
+#, c-format
+msgid "Can't open file \"%s\":"
+msgstr "파일 \"%s\"을(를) 열 수 없습니다:"
+
+#: ../src/main.c
+msgid "Can't open the archive!"
+msgstr "압축 파일을 열 수 없습니다!"
+
+#: ../src/extract_dialog.c ../src/window.c
+msgid "Can't perform extraction!"
+msgstr "압축을 풀 수 없습니다!"
+
+#: ../src/interface.c ../src/main.c ../src/window.c
+msgid "Can't perform this action:"
+msgstr "이 작업을 할 수 없습니다:"
+
+#: ../src/rpm.c
+msgid "Can't read data from file:"
+msgstr "파일에서 데이터를 읽을 수 없습니다:"
+
+#: ../src/archive.c
+msgid "Can't run the archiver executable:"
+msgstr "압축 프로그램을 실행할 수 없습니다:"
+
+#: ../src/window.c
+msgid "Can't write the sfx module to the archive:"
+msgstr "압축 파일에 SFX 모듈을 쓸 수 없습니다:"
+
+#: ../src/interface.c
+msgid "Cancel current operation"
+msgstr "현재 작업 취소"
+
+#: ../src/gzip_et_al.c
+msgid "Check Type"
+msgstr "검사 방식"
+
+#: ../src/arj.c ../src/rar.c
+msgid "Checksum"
+msgstr "체크섬"
+
+#: ../src/pref_dialog.c
+msgid "Choose the application to use"
+msgstr "사용할 프로그램 고르기"
+
+#: ../src/new_dialog.c
+msgid "Choose the archive type to create"
+msgstr "만들 압축 파일 형식 고르기"
+
+#: ../src/pref_dialog.c
+msgid "Choose the directory to use"
+msgstr "사용할 폴더 고르기"
+
+#: ../src/interface.c
+msgid "Close archive"
+msgstr "압축 파일 닫기"
+
+#: ../src/interface.c
+msgid "Cmd-line outp_ut"
+msgstr "명령줄 출력(_U)"
+
+#: ../src/window.c
+msgid "Command"
+msgstr "명령"
+
+#: ../src/pref_dialog.c
+msgid ""
+"Command-line output is captured and can be reviewed, but this consumes "
+"additional memory."
+msgstr "명령줄 출력을 저장해 나중에 볼 수 있지만, 메모리를 더 사용합니다."
+
+#: ../src/window.c
+msgid "Comment"
+msgstr "주석"
+
+#: ../src/interface.c
+msgid "Comment:"
+msgstr "주석:"
+
+#: ../src/window.c
+#, c-format
+msgid "Comment:\n"
+msgstr "주석:\n"
+
+#: ../src/7zip.c ../src/arj.c ../src/gzip_et_al.c ../src/rar.c ../src/zip.c
+msgid "Compressed"
+msgstr "압축 크기"
+
+#: ../src/interface.c
+msgid "Compressed size:"
+msgstr "압축된 크기:"
+
+#: ../src/window.c
+#, c-format
+msgid "Compressed size: "
+msgstr "압축된 크기: "
+
+#: ../src/add_dialog.c
+msgid "Compression"
+msgstr "압축"
+
+#: ../src/gzip_et_al.c
+msgid "Compression ratio"
+msgstr "압축률"
+
+#: ../src/interface.c
+msgid "Compression ratio:"
+msgstr "압축률:"
+
+#: ../src/pref_dialog.c
+msgid "Confirm deletion of files"
+msgstr "파일을 삭제하기 전에 확인"
+
+#: ../src/window.c
+msgid "Converting archive, please wait..."
+msgstr "압축 파일을 변환하는 중입니다. 잠시 기다리세요..."
+
+#: ../src/interface.c
+msgid "Copy"
+msgstr "복사"
+
+#: ../src/new_dialog.c
+msgid "Cr_eate"
+msgstr "만들기(_E)"
+
+#: ../src/interface.c ../src/new_dialog.c
+msgid "Create a new archive"
+msgstr "새 압축 파일 만들기"
+
+#: ../src/add_dialog.c
+msgid "Create a solid archive"
+msgstr "솔리드 압축 파일 만들기"
+
+#: ../xarchiver.desktop.in.h
+msgid "Create, extract and modify archives"
+msgstr "압축 파일을 만들고, 풀고, 수정합니다"
+
+#: ../src/interface.c
+msgid "Cut"
+msgstr "잘라내기"
+
+#: ../src/gzip_et_al.c
+msgid "Data Frames/Skippable Frames"
+msgstr "데이터 프레임/건너뛸 수 있는 프레임"
+
+#: ../src/7zip.c ../src/ar.c ../src/arj.c ../src/cpio.c ../src/gzip_et_al.c
+#: ../src/lha.c ../src/rar.c ../src/rpm.c ../src/squashfs.c ../src/tar.c
+#: ../src/unar.c ../src/zip.c ../src/zpaq.c
+msgid "Date"
+msgstr "날짜"
+
+#: ../src/pref_dialog.c
+msgid "Default custom command:"
+msgstr "기본 사용자 명령:"
+
+#: ../src/interface.c
+msgid "Delete"
+msgstr "삭제"
+
+#: ../src/add_dialog.c
+msgid "Delete files after adding"
+msgstr "추가한 뒤 원본 파일 삭제"
+
+#: ../src/window.c
+msgid "Deleting files from archive, please wait..."
+msgstr "압축 파일에서 파일을 삭제하는 중입니다. 잠시 기다리세요..."
+
+#: ../src/interface.c
+msgid "Dese_lect all"
+msgstr "모두 선택 해제(_L)"
+
+#: ../src/extract_dialog.c
+msgid "Destination"
+msgstr "대상 위치"
+
+#: ../src/window.c
+msgid "Do you really want to cancel?"
+msgstr "정말 취소할까요?"
+
+#: ../src/new_dialog.c
+msgid "Do you want to overwrite it?"
+msgstr "덮어쓸까요?"
+
+#: ../src/window.c
+msgid "Doing so will probably corrupt your archive!"
+msgstr "그러면 압축 파일이 손상될 수 있습니다!"
+
+#: ../src/interface.c
+msgid "Edit"
+msgstr "편집"
+
+#: ../src/add_dialog.c
+msgid "Encrypt filenames"
+msgstr "파일 이름 암호화"
+
+#: ../src/interface.c
+msgid "Encrypted:"
+msgstr "암호화:"
+
+#: ../src/add_dialog.c
+msgid "Encryption"
+msgstr "암호화"
+
+#: ../src/extract_dialog.c
+msgid "Ensure a containing directory"
+msgstr "항상 폴더 안에 풀기"
+
+#: ../src/extract_dialog.c
+msgid ""
+"Ensure that the contents of the extracted archive is always in a containing "
+"directory."
+msgstr "압축을 푼 내용이 항상 하나의 폴더 안에 들어가도록 합니다."
+
+#: ../src/interface.c
+msgid "Enter passwo_rd"
+msgstr "비밀번호 입력(_R)"
+
+#: ../src/pref_dialog.c
+msgid ""
+"Even if other, perhaps more powerful programs are installed to handle zip "
+"archives, the traditional \"unzip\" and \"zip\" will still be used."
+msgstr ""
+"zip 파일을 다룰 수 있는 다른 프로그램이 설치되어 있어도 기존의 \"unzip\"과 "
+"\"zip\"을 사용합니다."
+
+#: ../src/pref_dialog.c
+msgid "Extended drag-and-drop support (requires restart)"
+msgstr "확장 끌어서 놓기 지원 (다시 시작해야 적용)"
+
+#: ../src/interface.c
+msgid "Extract"
+msgstr "압축 풀기"
+
+#: ../src/main.c
+msgid ""
+"Extract archive by asking the extraction\n"
+"                                     directory and quit"
+msgstr ""
+"압축을 풀 폴더를 묻고 압축을 푼 뒤\n"
+"                                     끝내기"
+
+#: ../src/main.c
+msgid ""
+"Extract archive to a containing directory\n"
+"                                     and quit"
+msgstr ""
+"압축 파일을 하나의 폴더 안에 풀고\n"
+"                                     끝내기"
+
+#: ../src/main.c
+msgid ""
+"Extract archive to the destination\n"
+"                                     directory and quit"
+msgstr ""
+"압축 파일을 대상 폴더에 풀고\n"
+"                                     끝내기"
+
+#: ../src/extract_dialog.c ../src/interface.c
+msgid "Extract files"
+msgstr "파일 압축 풀기"
+
+#: ../src/main.c
+msgid ""
+"Extract multiple archives by asking the\n"
+"                                     extraction directory and quit"
+msgstr ""
+"압축을 풀 폴더를 묻고 여러 압축 파일을 푼 뒤\n"
+"                                     끝내기"
+
+#: ../src/extract_dialog.c
+msgid ""
+"Extract only those files that already exist on disk and that are newer than "
+"the disk copies."
+msgstr "디스크에 이미 있는 파일 중 압축 파일 쪽이 더 최신인 파일만 풉니다."
+
+#: ../src/extract_dialog.c
+msgid "Extract to directories with archive names"
+msgstr "압축 파일 이름으로 된 폴더에 풀기"
+
+#: ../src/extract_dialog.c
+msgid "Extract to:"
+msgstr "풀 위치:"
+
+#: ../src/extract_dialog.c
+msgid "Extract with full path"
+msgstr "전체 경로를 유지해 풀기"
+
+#: ../src/interface.c
+#, c-format
+msgid "Extracting \"%s\"..."
+msgstr "\"%s\" 압축을 푸는 중..."
+
+#: ../src/window.c
+msgid "Extracting files from archive, please wait..."
+msgstr "압축 파일에서 파일을 푸는 중입니다. 잠시 기다리세요..."
+
+#: ../src/interface.c
+msgid "Extracting from archive:"
+msgstr "압축을 푸는 중:"
+
+#: ../src/window.c
+msgid "Failed to launch the application!"
+msgstr "프로그램을 실행할 수 없습니다!"
+
+#: ../src/add_dialog.c ../src/extract_dialog.c
+msgid "File Paths"
+msgstr "파일 경로"
+
+#: ../src/window.c
+msgid "Filename"
+msgstr "파일 이름"
+
+#: ../src/extract_dialog.c
+msgid "Files"
+msgstr "파일"
+
+#: ../src/zpaq.c
+msgid "Files with absolute pathnames cannot be deleted!"
+msgstr "절대 경로로 된 파일은 삭제할 수 없습니다!"
+
+#: ../src/extract_dialog.c ../src/window.c
+msgid "Files:"
+msgstr "파일:"
+
+#: ../src/interface.c
+msgid "Forward"
+msgstr "앞으로"
+
+#: ../src/add_dialog.c ../src/extract_dialog.c
+msgid "Freshen existing files only"
+msgstr "기존 파일만 새로 고치기"
+
+#: ../src/window.c
+msgid "From File"
+msgstr "파일에서"
+
+#: ../src/cpio.c ../src/rpm.c
+msgid "Group"
+msgstr "그룹"
+
+#: ../src/pref_dialog.c
+msgid "Icons size (requires restart):"
+msgstr "아이콘 크기 (다시 시작해야 적용):"
+
+#: ../src/pref_dialog.c
+msgid "If checked the archive comment is shown after the archive is loaded."
+msgstr "선택하면 압축 파일을 연 뒤 주석을 보여 줍니다."
+
+#: ../src/pref_dialog.c
+msgid ""
+"If you install \"xdg-open\" from the \"xdg-utils\" package, each file will "
+"be opened with its default application."
+msgstr ""
+"\"xdg-utils\" 패키지의 \"xdg-open\"을 설치하면 파일마다 기본 프로그램으로 엽"
+"니다."
+
+#: ../src/add_dialog.c
+msgid ""
+"In a solid archive the files are grouped together resulting in a better "
+"compression ratio."
+msgstr ""
+"솔리드 압축 파일은 파일들을 하나로 묶어 압축하므로 압축률이 더 높습니다."
+
+#: ../src/add_dialog.c
+msgid "Include subdirectories"
+msgstr "하위 폴더 포함"
+
+#: ../src/interface.c
+msgid "Location:"
+msgstr "위치:"
+
+#: ../src/main.c
+#, c-format
+msgid "Maintained by "
+msgstr "관리자: "
+
+#: ../src/interface.c
+msgid "Make SF_X"
+msgstr "SFX 만들기(_X)"
+
+#: ../src/gzip_et_al.c ../src/rar.c ../src/unar.c ../src/zip.c
+msgid "Method"
+msgstr "방식"
+
+#: ../src/interface.c
+msgid "Modified on:"
+msgstr "수정한 날짜:"
+
+#: ../src/extract_dialog.c
+msgid "Multi-Extract"
+msgstr "여러 파일 압축 풀기"
+
+#: ../src/interface.c
+msgid "Name:"
+msgstr "이름:"
+
+#: ../src/interface.c
+msgid "New"
+msgstr "새로 만들기"
+
+#: ../src/window.c
+msgid "No"
+msgstr "아니요"
+
+#: ../src/add_dialog.c
+msgid "No compression"
+msgstr "압축 안 함"
+
+#: ../src/main.c
+msgid "Nullsoft Installer"
+msgstr "Nullsoft 설치 프로그램"
+
+#: ../src/interface.c
+msgid "Number of files:"
+msgstr "파일 수:"
+
+#: ../src/window.c
+#, c-format
+msgid "Number of files: "
+msgstr "파일 수: "
+
+#: ../src/zip.c
+msgid "OS"
+msgstr "OS"
+
+#: ../src/gzip_et_al.c ../src/lha.c ../src/rar.c
+msgid "Occupancy"
+msgstr "점유율"
+
+#: ../src/new_dialog.c ../src/window.c
+msgid "Only archives"
+msgstr "압축 파일만"
+
+#: ../src/interface.c
+msgid "Open"
+msgstr "열기"
+
+#: ../src/open-with-dlg.c
+#, c-format
+msgid "Open <i>%s</i> with:"
+msgstr "<i>%s</i>을(를) 열 프로그램:"
+
+#: ../src/interface.c
+msgid "Open With"
+msgstr "다른 프로그램으로 열기"
+
+#: ../src/window.c
+msgid "Open a text file"
+msgstr "텍스트 파일 열기"
+
+#: ../src/interface.c ../src/window.c
+msgid "Open an archive"
+msgstr "압축 파일 열기"
+
+#: ../src/pref_dialog.c
+msgid "Open archive files with:"
+msgstr "압축 파일을 열 프로그램:"
+
+#: ../src/open-with-dlg.c
+msgid "Open file"
+msgstr "파일 열기"
+
+#: ../src/pref_dialog.c
+msgid "Open image files with:"
+msgstr "그림 파일을 열 프로그램:"
+
+#: ../src/pref_dialog.c
+msgid "Open text files with:"
+msgstr "텍스트 파일을 열 프로그램:"
+
+#: ../src/open-with-dlg.c
+msgid "Open the selected files"
+msgstr "선택한 파일 열기"
+
+#: ../src/window.c
+msgid "Opening archive, please wait..."
+msgstr "압축 파일을 여는 중입니다. 잠시 기다리세요..."
+
+#: ../src/interface.c
+msgid "Opening archive:"
+msgstr "압축 파일을 여는 중:"
+
+#: ../src/window.c
+msgid "Operation aborted!"
+msgstr "작업을 중단했습니다!"
+
+#: ../src/add_dialog.c ../src/extract_dialog.c
+msgid "Options"
+msgstr "옵션"
+
+#: ../src/7zip.c ../src/ar.c ../src/arj.c ../src/cpio.c ../src/gzip_et_al.c
+#: ../src/lha.c ../src/rar.c ../src/rpm.c ../src/squashfs.c ../src/tar.c
+#: ../src/unar.c ../src/zip.c ../src/zpaq.c
+msgid "Original Size"
+msgstr "원래 크기"
+
+#: ../src/extract_dialog.c
+msgid "Overwrite existing files"
+msgstr "기존 파일 덮어쓰기"
+
+#: ../src/cpio.c ../src/rpm.c
+msgid "Owner"
+msgstr "소유자"
+
+#: ../src/squashfs.c ../src/tar.c
+msgid "Owner/Group"
+msgstr "소유자/그룹"
+
+#: ../src/add_dialog.c ../src/extract_dialog.c
+msgid "Password:"
+msgstr "비밀번호:"
+
+#: ../src/interface.c
+msgid "Paste"
+msgstr "붙여넣기"
+
+#: ../src/extract_dialog.c
+msgid "Path"
+msgstr "경로"
+
+#: ../src/interface.c
+msgid "Path:"
+msgstr "경로:"
+
+#: ../src/interface.c
+msgid "Pattern:"
+msgstr "패턴:"
+
+#: ../src/ar.c ../src/arj.c ../src/cpio.c ../src/lha.c ../src/rpm.c
+#: ../src/squashfs.c ../src/tar.c ../src/zip.c ../src/zpaq.c
+msgid "Permissions"
+msgstr "권한"
+
+#: ../src/window.c
+msgid "Please check the 'Store archiver output' option to see it."
+msgstr "보려면 '압축 프로그램 출력 저장' 옵션을 켜세요."
+
+#: ../src/add_dialog.c ../src/interface.c
+msgid "Please enter it!"
+msgstr "입력하세요!"
+
+#: ../src/extract_dialog.c
+msgid "Please enter the extraction path."
+msgstr "압축을 풀 경로를 입력하세요."
+
+#: ../src/extract_dialog.c
+msgid "Please enter the password."
+msgstr "비밀번호를 입력하세요."
+
+#: ../src/extract_dialog.c
+msgid "Please fill the \"Extract to\" field!"
+msgstr "\"풀 위치\"를 입력하세요!"
+
+#: ../src/window.c
+msgid "Please go to Preferences->Advanced and set it."
+msgstr "설정->고급에서 지정하세요."
+
+#: ../src/main.c
+#, c-format
+msgid "Please report bugs to <%s>."
+msgstr "버그는 <%s>에 제보해 주세요."
+
+#: ../src/window.c
+msgid "Please select the 7zCon.sfx module"
+msgstr "7zCon.sfx 모듈을 고르세요"
+
+#: ../src/extract_dialog.c
+msgid "Please select the archives you want to extract"
+msgstr "압축을 풀 파일을 고르세요"
+
+#: ../src/extract_dialog.c
+msgid "Please select the destination directory"
+msgstr "대상 폴더를 고르세요"
+
+#: ../src/window.c
+msgid "Please wait..."
+msgstr "잠시 기다리세요..."
+
+#: ../src/cpio.c ../src/lha.c ../src/rpm.c ../src/squashfs.c ../src/tar.c
+#: ../src/unar.c
+msgid "Points to"
+msgstr "링크 대상"
+
+#: ../src/pref_dialog.c
+msgid "Prefer unzip for zip files (requires restart)"
+msgstr "zip 파일에 unzip 우선 사용 (다시 시작해야 적용)"
+
+#: ../src/pref_dialog.c
+msgid "Preferences"
+msgstr "설정"
+
+#: ../src/pref_dialog.c
+msgid "Preferred archive format:"
+msgstr "기본 압축 파일 형식:"
+
+#: ../src/pref_dialog.c
+msgid "Preferred extraction directory:"
+msgstr "기본 압축 풀기 폴더:"
+
+#: ../src/pref_dialog.c
+msgid "Preferred temp directory:"
+msgstr "기본 임시 폴더:"
+
+#: ../src/window.c
+msgid "Print the archive content as HTML"
+msgstr "압축 파일 내용을 HTML로 저장"
+
+#: ../src/window.c
+msgid "Print the archive content as text"
+msgstr "압축 파일 내용을 텍스트로 저장"
+
+#: ../src/arj.c ../src/gzip_et_al.c
+msgid "Ratio"
+msgstr "압축률"
+
+#: ../src/interface.c
+msgid "Re_name"
+msgstr "이름 바꾸기(_N)"
+
+#: ../src/window.c
+msgid "Reloading archive, please wait..."
+msgstr "압축 파일을 다시 읽는 중입니다. 잠시 기다리세요..."
+
+#: ../src/interface.c
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+#: ../src/interface.c
+msgid "Replace"
+msgstr "바꾸기"
+
+#: ../src/interface.c
+msgid "Root"
+msgstr "최상위"
+
+#: ../src/interface.c
+msgid "S_ort"
+msgstr "정렬(_O)"
+
+#: ../src/window.c
+msgid "Save the archive as"
+msgstr "압축 파일을 다른 이름으로 저장"
+
+#: ../src/window.c
+msgid "Save the self-extracting archive as"
+msgstr "자동 압축 풀림 파일을 다른 이름으로 저장"
+
+#: ../src/pref_dialog.c
+msgid "Save window geometry"
+msgstr "창 크기와 위치 저장"
+
+#: ../src/gzip_et_al.c ../src/unar.c ../src/zip.c
+msgid "Saving"
+msgstr "절약"
+
+#: ../src/main.c ../src/window.c
+msgid "Select \"New\" to create or \"Open\" to open an archive"
+msgstr "\"새로 만들기\"로 압축 파일을 만들거나 \"열기\"로 압축 파일을 여세요"
+
+#: ../src/interface.c
+msgid "Select _all"
+msgstr "모두 선택(_A)"
+
+#: ../src/interface.c
+msgid "Select _by pattern"
+msgstr "패턴으로 선택(_B)"
+
+#: ../src/open-with-dlg.c
+msgid "Select an application"
+msgstr "프로그램 고르기"
+
+#: ../src/interface.c
+msgid "Select by Pattern"
+msgstr "패턴으로 선택"
+
+#: ../src/extract_dialog.c
+msgid "Selected files"
+msgstr "선택한 파일"
+
+#: ../src/add_dialog.c
+msgid "Selection"
+msgstr "선택"
+
+#: ../src/pref_dialog.c
+msgid "Show archive comment"
+msgstr "압축 파일 주석 보기"
+
+#: ../src/pref_dialog.c
+msgid "Show archive location bar"
+msgstr "압축 파일 위치 표시줄 보기"
+
+#: ../src/pref_dialog.c
+msgid "Show archive tree sidebar"
+msgstr "압축 파일 트리 사이드바 보기"
+
+#: ../src/window.c
+msgid "Show command"
+msgstr "명령 보기"
+
+#: ../src/main.c
+msgid ""
+"Show found command-line programs to be\n"
+"                                     used and exit"
+msgstr ""
+"찾아서 사용할 명령줄 프로그램을\n"
+"                                     보여 주고 끝내기"
+
+#: ../src/pref_dialog.c
+msgid "Show toolbar"
+msgstr "도구 모음 보기"
+
+#: ../src/main.c
+msgid "Show version and exit\n"
+msgstr "버전을 보여 주고 끝내기\n"
+
+#: ../src/extract_dialog.c
+msgid "Size"
+msgstr "크기"
+
+#: ../src/window.c
+msgid "Size:"
+msgstr "크기:"
+
+#: ../src/extract_dialog.c
+msgid "Some errors occurred:"
+msgstr "오류가 몇 가지 발생했습니다:"
+
+#: ../src/extract_dialog.c ../src/interface.c ../src/window.c
+msgid "Sorry, I could not perform the operation!"
+msgstr "작업을 할 수 없습니다!"
+
+#: ../src/extract_dialog.c ../src/main.c ../src/window.c
+msgid "Sorry, this archive format is not supported:"
+msgstr "이 압축 파일 형식은 지원하지 않습니다:"
+
+#: ../src/pref_dialog.c
+msgid "Sort archive by filename"
+msgstr "압축 파일을 파일 이름순으로 정렬"
+
+#: ../src/interface.c
+msgid "Stop"
+msgstr "중지"
+
+#: ../src/pref_dialog.c
+msgid "Store archiver output"
+msgstr "압축 프로그램 출력 저장"
+
+#: ../src/gzip_et_al.c
+msgid "Streams/Blocks/Padding"
+msgstr "스트림/블록/패딩"
+
+#: ../src/window.c
+msgid "Test result:"
+msgstr "검사 결과:"
+
+#: ../src/window.c
+msgid "Testing archive, please wait..."
+msgstr "압축 파일을 검사하는 중입니다. 잠시 기다리세요..."
+
+#: ../src/new_dialog.c
+#, c-format
+msgid "The archive \"%s\" already exists!"
+msgstr "압축 파일 \"%s\"이(가) 이미 있습니다!"
+
+#: ../src/window.c
+msgid "The archive is empty."
+msgstr "압축 파일이 비어 있습니다."
+
+#: ../src/window.c
+msgid "The archive is okay."
+msgstr "압축 파일에 문제가 없습니다."
+
+#: ../src/extract_dialog.c
+msgid ""
+"The archive's complete directory structure is recreated in the extraction "
+"directory."
+msgstr "압축 파일의 폴더 구조를 그대로 풀 위치에 다시 만듭니다."
+
+#: ../src/extract_dialog.c
+msgid ""
+"The archive's directory structure is not recreated; all files are placed in "
+"the extraction directory."
+msgstr "폴더 구조를 다시 만들지 않고, 모든 파일을 풀 위치에 바로 풉니다."
+
+#: ../src/extract_dialog.c
+msgid ""
+"The archive's directory structure is recreated in the extraction directory, "
+"but with the parent directories of the selected files removed."
+msgstr ""
+"압축 파일의 폴더 구조를 풀 위치에 다시 만들되, 선택한 파일의 상위 폴더는 뺍니"
+"다."
+
+#: ../src/add_dialog.c ../src/main.c
+msgid ""
+"The archiver doesn't support compression of directories or multiple files!"
+msgstr "이 압축 프로그램은 폴더나 여러 파일의 압축을 지원하지 않습니다!"
+
+#: ../src/extract_dialog.c
+msgid "The archiver doesn't support this feature!"
+msgstr "이 압축 프로그램은 이 기능을 지원하지 않습니다!"
+
+#: ../src/gzip_et_al.c
+msgid "The archiver lacks necessary support for password protected decryption!"
+msgstr ""
+"이 압축 프로그램은 비밀번호로 보호된 파일의 복호화를 지원하지 않습니다!"
+
+#: ../src/pref_dialog.c
+msgid "The filename column is sorted after loading the archive."
+msgstr "압축 파일을 연 뒤 파일 이름 열을 정렬합니다."
+
+#: ../src/pref_dialog.c
+msgid ""
+"The incremental search is also performed within filenames rather than just "
+"at the beginning of them."
+msgstr ""
+"점진적 검색 시 파일 이름의 앞부분뿐 아니라 중간에서도 일치하는 항목을 찾습니"
+"다."
+
+#: ../src/extract_dialog.c ../src/main.c ../src/window.c
+#, c-format
+msgid "The proper archiver for \"%s\" is not installed!"
+msgstr "\"%s\"에 맞는 압축 프로그램이 설치되어 있지 않습니다!"
+
+#: ../src/extract_dialog.c
+msgid "This archive is encrypted!"
+msgstr "이 압축 파일은 암호화되어 있습니다!"
+
+#: ../src/pref_dialog.c
+msgid ""
+"This enables drag-and-drop transfers of type \"text/uri-list\", which is "
+"only necessary if you are not using the X Window System or if the targets do "
+"not support XDirectSave.\n"
+"If you are using the X Window System and drag-and-drop works without this "
+"extension, do not enable it to avoid drawbacks."
+msgstr ""
+"\"text/uri-list\" 형식의 끌어서 놓기를 켭니다. X 윈도 시스템을 쓰지 않거나 대"
+"상이 XDirectSave를 지원하지 않을 때만 필요합니다.\n"
+"X 윈도 시스템에서 이 확장 없이도 끌어서 놓기가 잘 되면, 부작용을 피하려면 켜"
+"지 마세요."
+
+#: ../src/interface.c
+msgid "This is Xarchiver's LED status. When it's flashing Xarchiver is busy."
+msgstr "Xarchiver 상태 표시등입니다. 깜박이면 Xarchiver가 작업 중입니다."
+
+#: ../src/pref_dialog.c
+msgid ""
+"This option includes the subdirectories when you add files from the "
+"clipboard or with drag-and-drop."
+msgstr "클립보드나 끌어서 놓기로 파일을 추가할 때 하위 폴더도 포함합니다."
+
+#: ../src/extract_dialog.c
+msgid ""
+"This option performs the same function as the freshen one, extracting files "
+"that are newer than those with the same name on disk, and in addition it "
+"extracts those files that do not already exist on disk."
+msgstr ""
+"\"새로 고치기\"처럼 디스크의 같은 이름 파일보다 더 최신인 파일을 풀고, 디스크"
+"에 없는 파일도 함께 풉니다."
+
+#: ../src/add_dialog.c
+msgid ""
+"This option will add any new files and update any files which are already in "
+"the archive but older there."
+msgstr ""
+"새 파일을 추가하고, 압축 파일에 이미 있지만 더 오래된 파일은 업데이트합니다."
+
+#: ../src/add_dialog.c
+msgid ""
+"This option will only add files which are already in the archive but older "
+"there; unlike the update option it will not add any new files."
+msgstr ""
+"압축 파일에 이미 있지만 더 오래된 파일만 추가합니다. 업데이트 옵션과 달리 새 "
+"파일은 추가하지 않습니다."
+
+#: ../src/7zip.c ../src/ar.c ../src/arj.c ../src/cpio.c ../src/gzip_et_al.c
+#: ../src/lha.c ../src/rar.c ../src/rpm.c ../src/squashfs.c ../src/tar.c
+#: ../src/unar.c ../src/zip.c ../src/zpaq.c
+msgid "Time"
+msgstr "시간"
+
+#: ../src/interface.c
+msgid "Total Progress:"
+msgstr "전체 진행률:"
+
+#: ../src/extract_dialog.c
+msgid "Touch files"
+msgstr "파일 시간을 현재 시간으로 변경"
+
+#: ../src/interface.c
+msgid "Type:"
+msgstr "형식:"
+
+#: ../src/ar.c ../src/lha.c
+msgid "UID/GID"
+msgstr "UID/GID"
+
+#: ../src/interface.c
+msgid "Uncompressed size:"
+msgstr "압축 전 크기:"
+
+#: ../src/window.c
+#, c-format
+msgid "Uncompressed size: "
+msgstr "압축 전 크기: "
+
+#: ../src/rpm.c
+msgid "Unknown compression type!"
+msgstr "알 수 없는 압축 형식입니다!"
+
+#: ../src/interface.c
+msgid "Uns_ort"
+msgstr "정렬 해제(_O)"
+
+#: ../src/7zip.c
+msgid "Unsupported binary format!"
+msgstr "지원하지 않는 바이너리 형식입니다!"
+
+#: ../src/interface.c
+msgid "Up"
+msgstr "위로"
+
+#: ../src/extract_dialog.c
+msgid "Update existing files"
+msgstr "기존 파일 업데이트"
+
+#: ../src/add_dialog.c
+msgid "Update existing files and add new ones"
+msgstr "기존 파일을 업데이트하고 새 파일 추가"
+
+#: ../src/open-with-dlg.c
+msgid "Use a custom command:"
+msgstr "사용자 명령 사용:"
+
+#: ../src/gzip_et_al.c ../src/rar.c ../src/zip.c
+msgid "Version"
+msgstr "버전"
+
+#: ../src/interface.c
+msgid "View"
+msgstr "보기"
+
+#: ../src/pref_dialog.c
+msgid "Web browser to use:"
+msgstr "사용할 웹 브라우저:"
+
+#: ../src/extract_dialog.c
+msgid ""
+"When this option is used, the modification times of the files will be the "
+"times of extraction instead of the times recorded in the archive."
+msgstr ""
+"이 옵션을 쓰면 파일의 수정 시간이 압축 파일에 기록된 시간 대신 압축을 푼 시간"
+"으로 설정됩니다."
+
+#: ../src/zpaq.c
+msgid "Will not handle files with wildcard characters!"
+msgstr "와일드카드 문자가 들어간 파일은 처리하지 않습니다!"
+
+#: ../src/pref_dialog.c
+msgid "Window"
+msgstr "창"
+
+#: ../src/add_dialog.c ../src/extract_dialog.c
+msgid "With full path"
+msgstr "전체 경로 포함"
+
+#: ../src/extract_dialog.c
+msgid "Without any path"
+msgstr "경로 없이"
+
+#: ../src/add_dialog.c ../src/extract_dialog.c
+msgid "Without parent path"
+msgstr "상위 경로 없이"
+
+#: ../src/window.c
+msgid "Yes"
+msgstr "예"
+
+#: ../src/window.c
+msgid "You are about to delete entries from the archive."
+msgstr "압축 파일에서 항목을 삭제하려고 합니다."
+
+#: ../src/window.c
+msgid ""
+"You can drop either archives to open or files to add. It is not possible to "
+"do both at the same time."
+msgstr ""
+"열 압축 파일이나 추가할 파일 중 하나만 끌어다 놓을 수 있습니다. 둘을 한꺼번"
+"에 놓을 수는 없습니다."
+
+#: ../src/interface.c ../src/window.c
+msgid "You can't add content to this archive type!"
+msgstr "이 형식의 압축 파일에는 내용을 추가할 수 없습니다!"
+
+#: ../src/window.c
+msgid "You didn't set which browser to use!"
+msgstr "사용할 브라우저를 지정하지 않았습니다!"
+
+#: ../src/window.c
+msgid "You didn't set which program to use for opening this file!"
+msgstr "이 파일을 열 프로그램을 지정하지 않았습니다!"
+
+#: ../src/extract_dialog.c ../src/window.c
+#, c-format
+msgid ""
+"You don't have the right permissions to extract the files to the directory "
+"\"%s\"."
+msgstr "\"%s\" 폴더에 압축을 풀 권한이 없습니다."
+
+#: ../src/extract_dialog.c
+msgid "You haven't added any of them!"
+msgstr "아무것도 추가하지 않았습니다!"
+
+#: ../src/add_dialog.c ../src/main.c
+msgid "You haven't selected any files to add!"
+msgstr "추가할 파일을 고르지 않았습니다!"
+
+#: ../src/main.c
+msgid "You missed the archive name!"
+msgstr "압축 파일 이름을 입력하지 않았습니다!"
+
+#: ../src/add_dialog.c ../src/extract_dialog.c ../src/interface.c
+msgid "You missed the password!"
+msgstr "비밀번호를 입력하지 않았습니다!"
+
+#: ../src/extract_dialog.c
+msgid "You missed where to extract the files!"
+msgstr "압축을 풀 위치를 입력하지 않았습니다!"
+
+#: ../src/main.c
+msgid "[ARCHIVE]"
+msgstr "[압축 파일]"
+
+#: ../src/add_dialog.c
+msgid "_Add"
+msgstr "추가(_A)"
+
+#: ../src/interface.c
+msgid "_Archive"
+msgstr "압축 파일(_A)"
+
+#: ../src/interface.c
+msgid "_Contents"
+msgstr "도움말 내용(_C)"
+
+#: ../src/extract_dialog.c ../src/interface.c
+msgid "_Extract"
+msgstr "압축 풀기(_E)"
+
+#: ../src/interface.c
+msgid "_HTML file"
+msgstr "HTML 파일(_H)"
+
+#: ../src/interface.c
+msgid "_Help"
+msgstr "도움말(_H)"
+
+#: ../src/interface.c
+msgid "_List as"
+msgstr "목록으로 저장(_L)"
+
+#: ../src/interface.c
+msgid "_Multi-Extract"
+msgstr "여러 파일 압축 풀기(_M)"
+
+#: ../src/interface.c
+msgid "_Password:"
+msgstr "비밀번호(_P):"
+
+#: ../src/interface.c
+msgid "_Preferences"
+msgstr "설정(_P)"
+
+#: ../src/interface.c
+msgid "_Properties"
+msgstr "속성(_P)"
+
+#: ../src/interface.c
+msgid "_Select"
+msgstr "선택(_S)"
+
+#: ../src/interface.c
+msgid "_Test"
+msgstr "검사(_T)"
+
+#: ../src/interface.c
+msgid "_Text file"
+msgstr "텍스트 파일(_T)"
+
+#: ../src/window.c
+msgid "and"
+msgstr "및"
+
+#: ../xarchiver.desktop.in.h
+msgid "archive;compress;decompress;extract;pack;uncompress;unpack;"
+msgstr "압축;압축 풀기;압축 해제;아카이브;zip;archive;compress;extract;"
+
+#: ../src/add_dialog.c
+msgid "best"
+msgstr "최고"
+
+#: ../src/pref_dialog.c
+msgid "choose..."
+msgstr "고르기..."
+
+#: ../src/main.c
+msgid "destination"
+msgstr "대상"
+
+#: ../src/interface.c
+msgid "example: *.txt; ac*"
+msgstr "예: *.txt; ac*"
+
+#: ../src/main.c
+msgid "file1 ... fileN"
+msgstr "파일1 ... 파일N"
+
+#: ../src/pref_dialog.c
+msgid "large"
+msgstr "크게"
+
+#: ../src/add_dialog.c
+msgid "least"
+msgstr "최저"
+
+#: ../src/pref_dialog.c
+msgid "medium"
+msgstr "보통"
+
+#: ../src/window.c
+msgid "selected"
+msgstr "선택됨"
+
+#: ../src/pref_dialog.c
+msgid "small"
+msgstr "작게"
+
+#: ../src/pref_dialog.c
+msgid "small/medium"
+msgstr "작게/보통"
+
+#. Do not translate this string.
+#. Instead, add your name here if you like.
+#. One translator per line!
+#: ../src/window.c
+msgid "translator-credits"
+msgstr "Otrona <otrona@slitaz.org>"
+
+#: ../src/pref_dialog.c
+msgid "very large"
+msgstr "아주 크게"
+
+#: ../src/main.c
+#, c-format
+msgid ""
+"xarchiver: %s\n"
+"Try xarchiver --help to see a full list of available command-line options.\n"
+msgstr ""
+"xarchiver: %s\n"
+"사용할 수 있는 명령줄 옵션 전체는 xarchiver --help로 확인하세요.\n"
