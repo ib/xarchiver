@@ -167,7 +167,7 @@ static gboolean xa_detect_archive_comment (int type, gchar *filename, XArchive *
 	unsigned char eocds[] = { 0x50,0x4b,0x05,0x06 };
 	guint64 eocds_position = 0;
 
-	unsigned short int len = 0;
+	guint16 len = 0;
 	int eof;
 	size_t seqptr = 0;
 
@@ -210,7 +210,7 @@ static gboolean xa_detect_archive_comment (int type, gchar *filename, XArchive *
 		else
 		{
 			archive->comment = g_string_new("");
-			while (cmt_len != len)
+			while (cmt_len != GUINT16_FROM_LE(len))
 			{
 				if (fread(&sig, sizeof(sig), 1, stream) != 1)
 				{
