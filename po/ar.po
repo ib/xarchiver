@@ -34,7 +34,7 @@ msgid "\"%s\" is already open!"
 msgstr "\"%s\" مفتوح بالفعل!"
 
 #: ../src/window.c
-#, c-format
+#, fuzzy, c-format
 msgid "%d dir %s (%s)"
 msgid_plural "%d dirs %s (%s)"
 msgstr[0] "%d مجلد %s (%s)"
@@ -49,7 +49,7 @@ msgstr[0] "أضف ملفات"
 msgstr[1] "أضف ملفات"
 
 #: ../src/window.c
-#, c-format
+#, fuzzy, c-format
 msgid "%d file %s (%s)"
 msgid_plural "%d files %s (%s)"
 msgstr[0] "%d ملف %s (%s)"
