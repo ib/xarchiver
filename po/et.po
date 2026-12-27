@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: xarchiver 0.5.4\n"
 "Report-Msgid-Bugs-To: https://github.com/ib/xarchiver/issues\n"
 "POT-Creation-Date: 2026-12-27 14:06+0100\n"
-"PO-Revision-Date: 2025-08-03 05:01+0000\n"
+"PO-Revision-Date: 2026-12-27 15:58+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/xarchiver/"
 "translations/et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../src/window.c
 #, c-format
@@ -1110,6 +1110,8 @@ msgid ""
 "The preferred extraction directory is always the directory that contains the "
 "archive itself."
 msgstr ""
+"Eelistatud lahtipakkimiskaust on alati see kaust, kus see arhiivifail ise "
+"asub."
 
 #: ../src/extract_dialog.c ../src/main.c ../src/window.c
 #, c-format
@@ -1182,10 +1184,8 @@ msgid "Time"
 msgstr "Aeg"
 
 #: ../src/pref_dialog.c
-#, fuzzy
-#| msgid "The archive is empty."
 msgid "To the archive directory"
-msgstr "See arhiivifail on tühi."
+msgstr "Mine arhiivifaili kausta"
 
 #: ../src/interface.c
 msgid "Total Progress:"
