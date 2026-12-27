@@ -10,10 +10,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xarchiver\n"
 "Report-Msgid-Bugs-To: https://github.com/ib/xarchiver/issues\n"
-"POT-Creation-Date: 2025-08-01 17:51+0200\n"
+"POT-Creation-Date: 2026-12-27 14:06+0100\n"
 "PO-Revision-Date: 2026-07-20 01:01+0000\n"
-"Last-Translator: reducedradius "
-"<137701630+flytothehighest@users.noreply.github.com>\n"
+"Last-Translator: reducedradius <137701630+flytothehighest@users.noreply."
+"github.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/xarchiver/translations/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -1075,6 +1075,12 @@ msgid ""
 "at the beginning of them."
 msgstr "增量搜索也在文件名内执行，而不仅是在文件名的开头。"
 
+#: ../src/pref_dialog.c
+msgid ""
+"The preferred extraction directory is always the directory that contains the "
+"archive itself."
+msgstr ""
+
 #: ../src/extract_dialog.c ../src/main.c ../src/window.c
 #, c-format
 msgid "The proper archiver for \"%s\" is not installed!"
@@ -1092,8 +1098,8 @@ msgid ""
 "If you are using the X Window System and drag-and-drop works without this "
 "extension, do not enable it to avoid drawbacks."
 msgstr ""
-"该扩展启用“text/uri-list”格式的拖放传输——仅在未使用 X Window "
-"系统或目标设备不支持 XDirectSave 协议时需激活。\n"
+"该扩展启用“text/uri-list”格式的拖放传输——仅在未使用 X Window 系统或目标设备不"
+"支持 XDirectSave 协议时需激活。\n"
 "若您已使用 X Window 系统且基础拖放功能正常，请勿启用此扩展以避免缺陷‌。"
 
 #: ../src/interface.c
@@ -1133,6 +1139,12 @@ msgstr ""
 #: ../src/unar.c ../src/zip.c ../src/zpaq.c
 msgid "Time"
 msgstr "时间"
+
+#: ../src/pref_dialog.c
+#, fuzzy
+#| msgid "The archive is empty."
+msgid "To the archive directory"
+msgstr "压缩文件已空。"
 
 #: ../src/interface.c
 msgid "Total Progress:"

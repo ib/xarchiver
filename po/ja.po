@@ -24,7 +24,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xarchiver 0.4.9svn\n"
 "Report-Msgid-Bugs-To: https://github.com/ib/xarchiver/issues\n"
-"POT-Creation-Date: 2025-08-01 17:51+0200\n"
+"POT-Creation-Date: 2026-12-27 14:06+0100\n"
 "PO-Revision-Date: 2026-02-06 09:01+0000\n"
 "Last-Translator: Takeru Mikenu <mikenu-jp@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/xarchiver/"
@@ -139,8 +139,8 @@ msgid ""
 "                                     quit"
 msgstr ""
 "追加するファイルを指定してアーカイブに追加し\n"
-"                                                                                                             "
-"終了する"
+"                                                                                                             終"
+"了する"
 
 #: ../src/window.c
 msgid "Adding files to archive, please wait..."
@@ -516,8 +516,8 @@ msgid ""
 "Even if other, perhaps more powerful programs are installed to handle zip "
 "archives, the traditional \"unzip\" and \"zip\" will still be used."
 msgstr ""
-"他に、より高機能な zip アーカイブ用プログラムがインストールされている場合でも"
-"、従来通りの \"unzip\" および \"zip\" コマンドを使用します。"
+"他に、より高機能な zip アーカイブ用プログラムがインストールされている場合で"
+"も、従来通りの \"unzip\" および \"zip\" コマンドを使用します。"
 
 #: ../src/pref_dialog.c
 msgid "Extended drag-and-drop support (requires restart)"
@@ -533,8 +533,8 @@ msgid ""
 "                                     directory and quit"
 msgstr ""
 "親ディレクトリを作成してアーカイブを展開し、\n"
-"                                                                                                          "
-"終了する"
+"                                                                                                          終"
+"了する"
 
 #: ../src/main.c
 msgid ""
@@ -542,8 +542,8 @@ msgid ""
 "                                     and quit"
 msgstr ""
 "親ディレクトリを作成してアーカイブを展開し、\n"
-"                                                                                                          "
-"終了する"
+"                                                                                                          終"
+"了する"
 
 #: ../src/main.c
 msgid ""
@@ -551,8 +551,8 @@ msgid ""
 "                                     directory and quit"
 msgstr ""
 "指定した展開先ディレクトリに展開し、\n"
-"                                                                                       "
-"終了する"
+"                                                                                       終"
+"了する"
 
 #: ../src/extract_dialog.c ../src/interface.c
 msgid "Extract files"
@@ -564,8 +564,8 @@ msgid ""
 "                                     extraction directory and quit"
 msgstr ""
 "展開先を指定して複数のアーカイブを展開し、\n"
-"                                                                                                      "
-"終了する"
+"                                                                                                      終"
+"了する"
 
 #: ../src/extract_dialog.c
 msgid ""
@@ -1011,8 +1011,8 @@ msgid ""
 "                                     used and exit"
 msgstr ""
 "使用可能なコマンドラインプログラムを表示し、\n"
-"                                                                                                           "
-"終了する"
+"                                                                                                           終"
+"了する"
 
 #: ../src/pref_dialog.c
 msgid "Show toolbar"
@@ -1090,8 +1090,8 @@ msgid ""
 "The archive's directory structure is not recreated; all files are placed in "
 "the extraction directory."
 msgstr ""
-"ディレクトリ構造を再現せず、すべてのファイルを展開先ディレクトリに配置します"
-"。"
+"ディレクトリ構造を再現せず、すべてのファイルを展開先ディレクトリに配置しま"
+"す。"
 
 #: ../src/extract_dialog.c
 msgid ""
@@ -1104,7 +1104,8 @@ msgstr ""
 #: ../src/add_dialog.c ../src/main.c
 msgid ""
 "The archiver doesn't support compression of directories or multiple files!"
-msgstr "このアーカイバはディレクトリや複数ファイルの圧縮をサポートしていません！"
+msgstr ""
+"このアーカイバはディレクトリや複数ファイルの圧縮をサポートしていません！"
 
 #: ../src/extract_dialog.c
 msgid "The archiver doesn't support this feature!"
@@ -1112,7 +1113,8 @@ msgstr "アーカイブツールはこの機能に対応していません!"
 
 #: ../src/gzip_et_al.c
 msgid "The archiver lacks necessary support for password protected decryption!"
-msgstr "アーカイバには、パスワードで保護された復号に必要なサポートが不足しています！"
+msgstr ""
+"アーカイバには、パスワードで保護された復号に必要なサポートが不足しています！"
 
 #: ../src/pref_dialog.c
 msgid "The filename column is sorted after loading the archive."
@@ -1125,6 +1127,12 @@ msgid ""
 msgstr ""
 "インクリメンタルサーチが、ファイル名の先頭だけでなく内部に対しても実行される"
 "ようになります。"
+
+#: ../src/pref_dialog.c
+msgid ""
+"The preferred extraction directory is always the directory that contains the "
+"archive itself."
+msgstr ""
 
 #: ../src/extract_dialog.c ../src/main.c ../src/window.c
 #, c-format
@@ -1181,13 +1189,20 @@ msgstr "新規ファイルを追加し、アーカイブ内の古いファイル
 msgid ""
 "This option will only add files which are already in the archive but older "
 "there; unlike the update option it will not add any new files."
-msgstr "新規ファイルの追加は行わず、アーカイブ内にある古いファイルのみを更新します。"
+msgstr ""
+"新規ファイルの追加は行わず、アーカイブ内にある古いファイルのみを更新します。"
 
 #: ../src/7zip.c ../src/ar.c ../src/arj.c ../src/cpio.c ../src/gzip_et_al.c
 #: ../src/lha.c ../src/rar.c ../src/rpm.c ../src/squashfs.c ../src/tar.c
 #: ../src/unar.c ../src/zip.c ../src/zpaq.c
 msgid "Time"
 msgstr "時間"
+
+#: ../src/pref_dialog.c
+#, fuzzy
+#| msgid "The archive is empty."
+msgid "To the archive directory"
+msgstr "このアーカイブは空です。"
 
 #: ../src/interface.c
 msgid "Total Progress:"

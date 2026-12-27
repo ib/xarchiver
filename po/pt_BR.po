@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xarchiver 0.4.2rc2\n"
 "Report-Msgid-Bugs-To: https://github.com/ib/xarchiver/issues\n"
-"POT-Creation-Date: 2025-08-01 17:51+0200\n"
+"POT-Creation-Date: 2026-12-27 14:06+0100\n"
 "PO-Revision-Date: 2024-11-10 12:00-0300\n"
 "Last-Translator: marcelocripe <marcelocripe@gmail.com>\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -1139,6 +1139,12 @@ msgstr ""
 "A pesquisa incremental também é realizada dentro dos nomes dos arquivos e "
 "não somente no início dos mesmos."
 
+#: ../src/pref_dialog.c
+msgid ""
+"The preferred extraction directory is always the directory that contains the "
+"archive itself."
+msgstr ""
+
 #: ../src/extract_dialog.c ../src/main.c ../src/window.c
 #, c-format
 msgid "The proper archiver for \"%s\" is not installed!"
@@ -1204,6 +1210,12 @@ msgstr ""
 #: ../src/unar.c ../src/zip.c ../src/zpaq.c
 msgid "Time"
 msgstr "Hora"
+
+#: ../src/pref_dialog.c
+#, fuzzy
+#| msgid "The archive is okay."
+msgid "To the archive directory"
+msgstr "Este arquivo está bom."
 
 #: ../src/interface.c
 msgid "Total Progress:"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xarchiver 0.5.4\n"
 "Report-Msgid-Bugs-To: https://github.com/ib/xarchiver/issues\n"
-"POT-Creation-Date: 2025-08-01 17:51+0200\n"
+"POT-Creation-Date: 2026-12-27 14:06+0100\n"
 "PO-Revision-Date: 2025-08-03 05:01+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/xarchiver/"
@@ -1105,6 +1105,12 @@ msgid ""
 msgstr ""
 "Teeme järkjärgulise otsingu ka failinimede sees, mitte ainult nende alguses."
 
+#: ../src/pref_dialog.c
+msgid ""
+"The preferred extraction directory is always the directory that contains the "
+"archive itself."
+msgstr ""
+
 #: ../src/extract_dialog.c ../src/main.c ../src/window.c
 #, c-format
 msgid "The proper archiver for \"%s\" is not installed!"
@@ -1174,6 +1180,12 @@ msgstr ""
 #: ../src/unar.c ../src/zip.c ../src/zpaq.c
 msgid "Time"
 msgstr "Aeg"
+
+#: ../src/pref_dialog.c
+#, fuzzy
+#| msgid "The archive is empty."
+msgid "To the archive directory"
+msgstr "See arhiivifail on tühi."
 
 #: ../src/interface.c
 msgid "Total Progress:"

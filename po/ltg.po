@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xarchiver 0.4.2rc2\n"
 "Report-Msgid-Bugs-To: https://github.com/ib/xarchiver/issues\n"
-"POT-Creation-Date: 2025-08-01 17:51+0200\n"
+"POT-Creation-Date: 2026-12-27 14:06+0100\n"
 "PO-Revision-Date: 2025-03-24 16:14+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Latgalian <https://hosted.weblate.org/projects/xarchiver/"
@@ -1179,6 +1179,12 @@ msgid ""
 "at the beginning of them."
 msgstr ""
 
+#: ../src/pref_dialog.c
+msgid ""
+"The preferred extraction directory is always the directory that contains the "
+"archive itself."
+msgstr ""
+
 #: ../src/extract_dialog.c ../src/main.c ../src/window.c
 #, fuzzy, c-format
 #| msgid "The proper archiver is not installed!"
@@ -1257,6 +1263,12 @@ msgstr ""
 #: ../src/unar.c ../src/zip.c ../src/zpaq.c
 msgid "Time"
 msgstr "Laiks"
+
+#: ../src/pref_dialog.c
+#, fuzzy
+#| msgid "The archive is okay."
+msgid "To the archive directory"
+msgstr "Arhivs ir kōrteibā!"
 
 #: ../src/interface.c
 msgid "Total Progress:"

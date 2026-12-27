@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xarchiver\n"
 "Report-Msgid-Bugs-To: https://github.com/ib/xarchiver/issues\n"
-"POT-Creation-Date: 2025-08-01 17:51+0200\n"
+"POT-Creation-Date: 2026-12-27 14:06+0100\n"
 "PO-Revision-Date: 2026-12-01 13:15+0900\n"
 "Last-Translator: Otrona <otrona@slitaz.org>\n"
 "Language-Team: Korean\n"
@@ -1090,6 +1090,12 @@ msgstr ""
 "점진적 검색 시 파일 이름의 앞부분뿐 아니라 중간에서도 일치하는 항목을 찾습니"
 "다."
 
+#: ../src/pref_dialog.c
+msgid ""
+"The preferred extraction directory is always the directory that contains the "
+"archive itself."
+msgstr ""
+
 #: ../src/extract_dialog.c ../src/main.c ../src/window.c
 #, c-format
 msgid "The proper archiver for \"%s\" is not installed!"
@@ -1151,6 +1157,12 @@ msgstr ""
 #: ../src/unar.c ../src/zip.c ../src/zpaq.c
 msgid "Time"
 msgstr "시간"
+
+#: ../src/pref_dialog.c
+#, fuzzy
+#| msgid "The archive is empty."
+msgid "To the archive directory"
+msgstr "압축 파일이 비어 있습니다."
 
 #: ../src/interface.c
 msgid "Total Progress:"

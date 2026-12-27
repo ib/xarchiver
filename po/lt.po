@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xarchiver 0.5.4\n"
 "Report-Msgid-Bugs-To: https://github.com/ib/xarchiver/issues\n"
-"POT-Creation-Date: 2025-08-01 17:51+0200\n"
+"POT-Creation-Date: 2026-12-27 14:06+0100\n"
 "PO-Revision-Date: 2026-03-09 05:29+0000\n"
 "Last-Translator: Moo <hazap@hotmail.com>\n"
 "Language-Team: Lithuanian <https://hosted.weblate.org/projects/xarchiver/"
@@ -16,8 +16,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"(n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n"
+"%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.17-dev\n"
 
 #: ../src/window.c
@@ -1115,6 +1115,12 @@ msgstr ""
 "Prieauginė paieška atlieka raktinio žodžio paiešką failų pavadinimų viduje, "
 "o ne tik jų pradžioje."
 
+#: ../src/pref_dialog.c
+msgid ""
+"The preferred extraction directory is always the directory that contains the "
+"archive itself."
+msgstr ""
+
 #: ../src/extract_dialog.c ../src/main.c ../src/window.c
 #, c-format
 msgid "The proper archiver for \"%s\" is not installed!"
@@ -1133,8 +1139,8 @@ msgid ""
 "extension, do not enable it to avoid drawbacks."
 msgstr ""
 "Tai įjungia „text/uri-list“ tipo perdavimus velkant, kurie yra būtini tik "
-"tuo atveju, jei nenaudojate X langų sistemos arba jeigu paskirtys nepalaiko „"
-"XDirectSave“.\n"
+"tuo atveju, jei nenaudojate X langų sistemos arba jeigu paskirtys nepalaiko "
+"„XDirectSave“.\n"
 "Jei naudojate X langų sistemą ir vilkimas veikia be šio plėtinio, tada "
 "neįjunkite jo, kad išvengtumėte trūkumų."
 
@@ -1184,6 +1190,12 @@ msgstr ""
 #: ../src/unar.c ../src/zip.c ../src/zpaq.c
 msgid "Time"
 msgstr "Laikas"
+
+#: ../src/pref_dialog.c
+#, fuzzy
+#| msgid "The archive is empty."
+msgid "To the archive directory"
+msgstr "Archyvas yra tuščias."
 
 #: ../src/interface.c
 msgid "Total Progress:"
