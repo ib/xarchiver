@@ -410,6 +410,7 @@ PrefsDialog *xa_create_prefs_dialog ()
 	g_signal_connect(prefs_dialog->preferred_extract_dir, "changed", G_CALLBACK(xa_prefs_combo_changed), GUINT_TO_POINTER(1));
 
 	prefs_dialog->extract_same_dir = gtk_check_button_new_with_mnemonic(_("To the archive directory"));
+	gtk_widget_set_tooltip_text(prefs_dialog->extract_same_dir, _("The preferred extraction directory is always the directory that contains the archive itself."));
 	gtk_table_attach(GTK_TABLE(table), prefs_dialog->extract_same_dir,
 	                 1, 2, 7, 8, GTK_EXPAND | GTK_FILL, GTK_SHRINK, 0, 0);
 	gtk_button_set_focus_on_click(GTK_BUTTON(prefs_dialog->extract_same_dir), FALSE);
