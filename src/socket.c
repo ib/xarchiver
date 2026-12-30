@@ -250,8 +250,8 @@ int socket_finalize(void)
 {
 	if (socket_info.fd < 0) return -1;
 
-	if (socket_info.lock_socket_tag > 0)
-		g_source_remove(socket_info.lock_socket_tag);
+	if (socket_info.watch > 0)
+		g_source_remove(socket_info.watch);
 	if (socket_info.ioc)
 	{
 		g_io_channel_shutdown(socket_info.ioc, FALSE, NULL);
@@ -264,7 +264,7 @@ int socket_finalize(void)
 	return 0;
 }
 
-gboolean socket_lock_input_cb (GIOChannel *source, GIOCondition condition, gpointer window)
+gboolean socket_process_input (GIOChannel *source, GIOCondition condition, gpointer window)
 {
 	gint fd;
 	int sock;

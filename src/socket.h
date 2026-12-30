@@ -29,13 +29,13 @@ typedef struct
 	gchar		*fname;
 	GIOChannel	*ioc;
 	int 		 fd;
-	gint 		 lock_socket_tag;
+	guint 		 watch;
 } socket_info_t;
 
 extern socket_info_t socket_info;
 
 int socket_finalize();
 int socket_init(int, char **);
-gboolean socket_lock_input_cb(GIOChannel *, GIOCondition, gpointer);
+gboolean socket_process_input(GIOChannel *, GIOCondition, gpointer);
 
 #endif
