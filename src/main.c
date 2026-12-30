@@ -1544,7 +1544,6 @@ leave:
 	else
 	{
 #ifdef HAVE_SOCKET
-		socket_info.watch = 0;
 		socket_info.fd = socket_init(argc, argv);
 
 		if (socket_info.fd < 0)
