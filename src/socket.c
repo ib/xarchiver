@@ -66,7 +66,7 @@ static int socket_fd_open_unix (const gchar *path)
 {
 	int sock;
 	struct sockaddr_un addr;
-	gint val;
+	int val;
 
 	sock = socket(PF_UNIX, SOCK_STREAM, 0);
 
@@ -105,11 +105,11 @@ static int socket_fd_open_unix (const gchar *path)
 	return sock;
 }
 
-static gint socket_fd_check_io (int fd, GIOCondition cond)
+static int socket_fd_check_io (int fd, GIOCondition cond)
 {
 	struct timeval timeout;
 	fd_set fds;
-	gint flags;
+	int flags;
 	timeout.tv_sec  = 60;
 	timeout.tv_usec = 0;
 
@@ -144,16 +144,16 @@ static gint socket_fd_check_io (int fd, GIOCondition cond)
 		return -1;
 }
 
-static gint socket_fd_write (int fd, const gchar *buf, gint len)
+static ssize_t socket_fd_write (int fd, const char *buf, size_t len)
 {
 	if (socket_fd_check_io(fd, G_IO_OUT) < 0)
 		return -1;
 	return write(fd, buf, len);
 }
 
-static gint socket_fd_write_all (int fd, const gchar *buf, gint len)
+static ssize_t socket_fd_write_all (int fd, const char *buf, size_t len)
 {
-	gint n, wrlen = 0;
+	ssize_t n, wrlen = 0;
 
 	while (len)
 	{
@@ -168,7 +168,7 @@ static gint socket_fd_write_all (int fd, const gchar *buf, gint len)
 	return wrlen;
 }
 
-static gint socket_fd_recv (int fd, gchar *buf, gint len, gint flags)
+static ssize_t socket_fd_recv (int fd, char *buf, size_t len, int flags)
 {
 	if (socket_fd_check_io(fd, G_IO_IN) < 0)
 		return -1;
@@ -176,19 +176,19 @@ static gint socket_fd_recv (int fd, gchar *buf, gint len, gint flags)
 	return recv(fd, buf, len, flags);
 }
 
-static gint socket_fd_read (int fd, gchar *buf, gint len)
+static ssize_t socket_fd_read (int fd, char *buf, size_t len)
 {
 	if (socket_fd_check_io(fd, G_IO_IN) < 0)
 		return -1;
 	return read(fd, buf, len);
 }
 
-static gint socket_fd_gets (int fd, gchar *buf, gint len)
+static ptrdiff_t socket_fd_gets (int fd, char *buf, size_t len)
 {
-	gchar *newline, *bp = buf;
-	gint n;
+	char *newline, *bp = buf;
+	ssize_t n;
 
-	if (--len < 1)
+	if (len-- <= 1)
 		return -1;
 	do
 	{
@@ -225,8 +225,8 @@ int socket_init(int argc, char **argv)
 	// remote command mode, here we have another running instance and want to use it
 	if (argc > 1)
 	{
-		gint i;
-		gchar *filename;
+		int i;
+		char *filename;
 
 		socket_fd_write_all(sock, "open\n", 5);
 
@@ -246,7 +246,7 @@ int socket_init(int argc, char **argv)
 	return -1;
 }
 
-gint socket_finalize(void)
+int socket_finalize(void)
 {
 	if (socket_info.fd < 0) return -1;
 
@@ -268,10 +268,10 @@ gboolean socket_lock_input_cb (GIOChannel *source, GIOCondition condition, gpoin
 {
 	gint fd;
 	int sock;
-	gchar buf[4096];
+	char buf[4096];
 	gchar *buf_to_free;
 	struct sockaddr_in caddr;
-	guint caddr_len;
+	size_t caddr_len;
 	caddr_len = sizeof(caddr);
 
 	fd = g_io_channel_unix_get_fd(source);
