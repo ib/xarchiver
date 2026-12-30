@@ -1596,7 +1596,7 @@ leave:
 			xa_open_archive (NULL,dummy);
 		}
 		#ifdef HAVE_SOCKET
-		if (! socket_info.ignore_socket && socket_info.lock_socket > 0)
+		if (socket_info.lock_socket > 0)
 		{
 			socket_info.read_ioc = g_io_channel_unix_new(socket_info.lock_socket);
 			socket_info.lock_socket_tag = g_io_add_watch(socket_info.read_ioc, G_IO_IN | G_IO_ERR, socket_lock_input_cb, xa_main_window);

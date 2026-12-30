@@ -26,7 +26,6 @@
 
 typedef struct
 {
-	gboolean	 ignore_socket;
 	gchar		*file_name;
 	GIOChannel	*read_ioc;
 	gint 		 lock_socket;
