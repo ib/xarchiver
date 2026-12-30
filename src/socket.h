@@ -26,7 +26,7 @@
 
 typedef struct
 {
-	gchar		*file_name;
+	gchar		*fname;
 	GIOChannel	*read_ioc;
 	int 		 fd;
 	gint 		 lock_socket_tag;

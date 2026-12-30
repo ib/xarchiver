@@ -213,14 +213,14 @@ int socket_init(int argc, char **argv)
 
 	display = gdk_display_get_default();
 
-	if (socket_info.file_name == NULL)
-		socket_info.file_name = g_strconcat("/tmp/." PACKAGE "-socket", display ? gdk_display_get_name(display) : ":0", "-", g_get_user_name(), NULL);
+	if (socket_info.fname == NULL)
+		socket_info.fname = g_strconcat("/tmp/." PACKAGE "-socket", display ? gdk_display_get_name(display) : ":0", "-", g_get_user_name(), NULL);
 
-	sock = socket_fd_connect_unix(socket_info.file_name);
+	sock = socket_fd_connect_unix(socket_info.fname);
 	if (sock < 0)
 	{
-		unlink(socket_info.file_name);
-		return socket_fd_open_unix(socket_info.file_name);
+		unlink(socket_info.fname);
+		return socket_fd_open_unix(socket_info.fname);
 	}
 	// remote command mode, here we have another running instance and want to use it
 	if (argc > 1)
@@ -259,8 +259,8 @@ gint socket_finalize(void)
 		socket_info.read_ioc = NULL;
 	}
 
-	unlink(socket_info.file_name);
-	g_free(socket_info.file_name);
+	unlink(socket_info.fname);
+	g_free(socket_info.fname);
 	return 0;
 }
 
