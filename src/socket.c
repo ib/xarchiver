@@ -38,11 +38,6 @@ socket_info_t socket_info;
 
 /* (Unix domain) socket support; taken from Geany */
 
-static gint socket_fd_close (gint fd)
-{
-	return close(fd);
-}
-
 static gint socket_fd_connect_unix (const gchar *path)
 {
 	gint sock;
@@ -61,7 +56,7 @@ static gint socket_fd_connect_unix (const gchar *path)
 
 	if (connect(sock, (struct sockaddr *)&addr, sizeof(addr)) < 0)
 	{
-		socket_fd_close(sock);
+		close(sock);
 		return -1;
 	}
 	return sock;
@@ -85,7 +80,7 @@ static gint socket_fd_open_unix (const gchar *path)
 	if (setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &val, sizeof(val)) < 0)
 	{
 		perror("setsockopt");
-		socket_fd_close(sock);
+		close(sock);
 		return -1;
 	}
 
@@ -96,14 +91,14 @@ static gint socket_fd_open_unix (const gchar *path)
 	if (bind(sock, (struct sockaddr *)&addr, sizeof(addr)) < 0)
 	{
 		perror("bind");
-		socket_fd_close(sock);
+		close(sock);
 		return -1;
 	}
 
 	if (listen(sock, 1) < 0)
 	{
 		perror("listen");
-		socket_fd_close(sock);
+		close(sock);
 		return -1;
 	}
 
@@ -247,7 +242,7 @@ gint socket_init(gint argc, gchar **argv)
 		}
 		socket_fd_write_all(sock, ".\n", 2);
 	}
-	socket_fd_close(sock);
+	close(sock);
 	return -1;
 }
 
@@ -292,7 +287,7 @@ gboolean socket_lock_input_cb (GIOChannel *source, GIOCondition condition, gpoin
 		}
 		gtk_window_deiconify (GTK_WINDOW(window));
 	}
-	socket_fd_close(sock);
+	close(sock);
 	return TRUE;
 }
 
