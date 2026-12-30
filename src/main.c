@@ -1598,8 +1598,8 @@ leave:
 		#ifdef HAVE_SOCKET
 		if (socket_info.fd > 0)
 		{
-			socket_info.read_ioc = g_io_channel_unix_new(socket_info.fd);
-			socket_info.lock_socket_tag = g_io_add_watch(socket_info.read_ioc, G_IO_IN | G_IO_ERR, socket_lock_input_cb, xa_main_window);
+			socket_info.ioc = g_io_channel_unix_new(socket_info.fd);
+			socket_info.lock_socket_tag = g_io_add_watch(socket_info.ioc, G_IO_IN | G_IO_ERR, socket_lock_input_cb, xa_main_window);
 		}
 		#endif
 		gtk_main ();

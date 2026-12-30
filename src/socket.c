@@ -252,11 +252,11 @@ int socket_finalize(void)
 
 	if (socket_info.lock_socket_tag > 0)
 		g_source_remove(socket_info.lock_socket_tag);
-	if (socket_info.read_ioc)
+	if (socket_info.ioc)
 	{
-		g_io_channel_shutdown(socket_info.read_ioc, FALSE, NULL);
-		g_io_channel_unref(socket_info.read_ioc);
-		socket_info.read_ioc = NULL;
+		g_io_channel_shutdown(socket_info.ioc, FALSE, NULL);
+		g_io_channel_unref(socket_info.ioc);
+		socket_info.ioc = NULL;
 	}
 
 	unlink(socket_info.fname);
