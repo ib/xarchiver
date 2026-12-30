@@ -1269,7 +1269,7 @@ static void xa_cmd_line_error (const char *argv1, const gchar *header)
 		xa_show_message_dialog(NULL, GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, header, _("You missed the archive name!"));
 }
 
-int main (int argc, char **argv)
+int main (int argc, char *argv[])
 {
 	GError *cli_error = NULL;
 	XArchive *archive;
