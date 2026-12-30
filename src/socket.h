@@ -26,10 +26,10 @@
 
 typedef struct
 {
-	gchar		*fname;
-	GIOChannel	*ioc;
-	int 		 fd;
-	guint 		 watch;
+	gchar *fname;
+	int fd;
+	GIOChannel *ioc;
+	guint watch;
 } socket_info_t;
 
 extern socket_info_t socket_info;
