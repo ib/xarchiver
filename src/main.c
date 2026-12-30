@@ -1292,7 +1292,8 @@ int main (int argc, char **argv)
 	{
 		g_print (_("xarchiver: %s\nTry xarchiver --help to see a full list of available command-line options.\n"),cli_error->message);
 		g_error_free (cli_error);
-		goto quit;
+
+		return EXIT_FAILURE;
 	}
 
 	/* print version information */
@@ -1304,8 +1305,7 @@ int main (int argc, char **argv)
 		g_print (_("Please report bugs to <%s>."), PACKAGE_BUGREPORT);
 		g_print ("\n");
 
-		result = EXIT_SUCCESS;
-		goto quit;
+		return EXIT_SUCCESS;
 	}
 
 	xdg_open = g_find_program_in_path("xdg-open");
@@ -1635,8 +1635,6 @@ leave:
 		g_slist_free(archiver[i].glob);
 		g_slist_free(archiver[i].tags);
 	}
-
-quit:
 
 #ifdef HAVE_SOCKET
 	socket_finalize();
