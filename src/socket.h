@@ -28,14 +28,14 @@ typedef struct
 {
 	gchar		*file_name;
 	GIOChannel	*read_ioc;
-	gint 		 lock_socket;
+	int 		 fd;
 	gint 		 lock_socket_tag;
 } socket_info_t;
 
 extern socket_info_t socket_info;
 
 gint socket_finalize();
-gint socket_init(gint, gchar **);
+int socket_init(gint, gchar **);
 gboolean socket_lock_input_cb(GIOChannel *, GIOCondition, gpointer);
 
 #endif

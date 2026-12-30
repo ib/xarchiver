@@ -38,9 +38,9 @@ socket_info_t socket_info;
 
 /* (Unix domain) socket support; taken from Geany */
 
-static gint socket_fd_connect_unix (const gchar *path)
+static int socket_fd_connect_unix (const gchar *path)
 {
-	gint sock;
+	int sock;
 	struct sockaddr_un addr;
 
 	sock = socket(PF_UNIX, SOCK_STREAM, 0);
@@ -62,9 +62,9 @@ static gint socket_fd_connect_unix (const gchar *path)
 	return sock;
 }
 
-static gint socket_fd_open_unix (const gchar *path)
+static int socket_fd_open_unix (const gchar *path)
 {
-	gint sock;
+	int sock;
 	struct sockaddr_un addr;
 	gint val;
 
@@ -105,7 +105,7 @@ static gint socket_fd_open_unix (const gchar *path)
 	return sock;
 }
 
-static gint socket_fd_check_io (gint fd, GIOCondition cond)
+static gint socket_fd_check_io (int fd, GIOCondition cond)
 {
 	struct timeval timeout;
 	fd_set fds;
@@ -144,14 +144,14 @@ static gint socket_fd_check_io (gint fd, GIOCondition cond)
 		return -1;
 }
 
-static gint socket_fd_write (gint fd, const gchar *buf, gint len)
+static gint socket_fd_write (int fd, const gchar *buf, gint len)
 {
 	if (socket_fd_check_io(fd, G_IO_OUT) < 0)
 		return -1;
 	return write(fd, buf, len);
 }
 
-static gint socket_fd_write_all (gint fd, const gchar *buf, gint len)
+static gint socket_fd_write_all (int fd, const gchar *buf, gint len)
 {
 	gint n, wrlen = 0;
 
@@ -168,7 +168,7 @@ static gint socket_fd_write_all (gint fd, const gchar *buf, gint len)
 	return wrlen;
 }
 
-static gint socket_fd_recv (gint fd, gchar *buf, gint len, gint flags)
+static gint socket_fd_recv (int fd, gchar *buf, gint len, gint flags)
 {
 	if (socket_fd_check_io(fd, G_IO_IN) < 0)
 		return -1;
@@ -176,14 +176,14 @@ static gint socket_fd_recv (gint fd, gchar *buf, gint len, gint flags)
 	return recv(fd, buf, len, flags);
 }
 
-static gint socket_fd_read (gint fd, gchar *buf, gint len)
+static gint socket_fd_read (int fd, gchar *buf, gint len)
 {
 	if (socket_fd_check_io(fd, G_IO_IN) < 0)
 		return -1;
 	return read(fd, buf, len);
 }
 
-static gint socket_fd_gets (gint fd, gchar *buf, gint len)
+static gint socket_fd_gets (int fd, gchar *buf, gint len)
 {
 	gchar *newline, *bp = buf;
 	gint n;
@@ -206,10 +206,10 @@ static gint socket_fd_gets (gint fd, gchar *buf, gint len)
 	return bp - buf;
 }
 
-gint socket_init(gint argc, gchar **argv)
+int socket_init(gint argc, gchar **argv)
 {
 	GdkDisplay *display;
-	gint sock;
+	int sock;
 
 	display = gdk_display_get_default();
 
@@ -248,7 +248,7 @@ gint socket_init(gint argc, gchar **argv)
 
 gint socket_finalize(void)
 {
-	if (socket_info.lock_socket < 0) return -1;
+	if (socket_info.fd < 0) return -1;
 
 	if (socket_info.lock_socket_tag > 0)
 		g_source_remove(socket_info.lock_socket_tag);
@@ -266,7 +266,8 @@ gint socket_finalize(void)
 
 gboolean socket_lock_input_cb (GIOChannel *source, GIOCondition condition, gpointer window)
 {
-	gint fd, sock;
+	gint fd;
+	int sock;
 	gchar buf[4096];
 	gchar *buf_to_free;
 	struct sockaddr_in caddr;

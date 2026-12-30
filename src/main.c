@@ -1284,7 +1284,7 @@ int main (int argc, char **argv)
 #endif
 
 #ifdef HAVE_SOCKET
-	socket_info.lock_socket = -1;
+	socket_info.fd = -1;
 #endif
 	gtk_init_with_args(&argc, &argv, _("[ARCHIVE]"), entries, GETTEXT_PACKAGE, &cli_error);
 
@@ -1545,9 +1545,9 @@ leave:
 	{
 #ifdef HAVE_SOCKET
 		socket_info.lock_socket_tag = 0;
-		socket_info.lock_socket = socket_init(argc, argv);
+		socket_info.fd = socket_init(argc, argv);
 
-		if (socket_info.lock_socket < 0)
+		if (socket_info.fd < 0)
 		{
 			/* Socket exists; filenames were sent to first instance, so quit */
 			if (argc > 1)
@@ -1596,9 +1596,9 @@ leave:
 			xa_open_archive (NULL,dummy);
 		}
 		#ifdef HAVE_SOCKET
-		if (socket_info.lock_socket > 0)
+		if (socket_info.fd > 0)
 		{
-			socket_info.read_ioc = g_io_channel_unix_new(socket_info.lock_socket);
+			socket_info.read_ioc = g_io_channel_unix_new(socket_info.fd);
 			socket_info.lock_socket_tag = g_io_add_watch(socket_info.read_ioc, G_IO_IN | G_IO_ERR, socket_lock_input_cb, xa_main_window);
 		}
 		#endif
