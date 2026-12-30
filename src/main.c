@@ -1285,15 +1285,6 @@ int main (int argc, char **argv)
 
 #ifdef HAVE_SOCKET
 	socket_info.lock_socket = -1;
-	socket_info.lock_socket_tag = 0;
-	socket_info.lock_socket = socket_init(argc, argv);
-
-	if (socket_info.lock_socket < 0)
-	{
-		/* Socket exists; filenames were sent to first instance, so quit */
-		if (argc > 1)
-			return 0;
-	}
 #endif
 	gtk_init_with_args(&argc, &argv, _("[ARCHIVE]"), entries, GETTEXT_PACKAGE, &cli_error);
 
@@ -1552,6 +1543,17 @@ leave:
 	}
 	else
 	{
+#ifdef HAVE_SOCKET
+		socket_info.lock_socket_tag = 0;
+		socket_info.lock_socket = socket_init(argc, argv);
+
+		if (socket_info.lock_socket < 0)
+		{
+			/* Socket exists; filenames were sent to first instance, so quit */
+			if (argc > 1)
+				return 0;
+		}
+#endif
 		xa_main_window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
 		xa_create_main_window (xa_main_window,	gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (prefs_window->show_location_bar)),
 												gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (prefs_window->show_sidebar)),
