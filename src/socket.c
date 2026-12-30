@@ -22,6 +22,7 @@
 
 #ifdef HAVE_SOCKET
 
+#include "socket.h"
 #include <fcntl.h>
 #include <stdio.h>
 #include <string.h>
@@ -31,19 +32,19 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <sys/un.h>
-#include "socket.h"
 #include "window.h"
 
 socket_info_t socket_info;
 
 /* (Unix domain) socket support; taken from Geany */
 
-static int socket_fd_connect_unix (const gchar *path)
+static int socket_connect_unix (const gchar *path)
 {
 	int sock;
 	struct sockaddr_un addr;
 
 	sock = socket(PF_UNIX, SOCK_STREAM, 0);
+
 	if (sock < 0)
 	{
 		perror("fd_connect_unix(): socket");
@@ -54,15 +55,16 @@ static int socket_fd_connect_unix (const gchar *path)
 	addr.sun_family = AF_UNIX;
 	strncpy(addr.sun_path, path, sizeof(addr.sun_path) - 1);
 
-	if (connect(sock, (struct sockaddr *)&addr, sizeof(addr)) < 0)
+	if (connect(sock, (struct sockaddr *) &addr, sizeof(addr)) < 0)
 	{
 		close(sock);
 		return -1;
 	}
+
 	return sock;
 }
 
-static int socket_fd_open_unix (const gchar *path)
+static int socket_open_unix (const gchar *path)
 {
 	int sock;
 	struct sockaddr_un addr;
@@ -77,6 +79,7 @@ static int socket_fd_open_unix (const gchar *path)
 	}
 
 	val = 1;
+
 	if (setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &val, sizeof(val)) < 0)
 	{
 		perror("setsockopt");
@@ -88,7 +91,7 @@ static int socket_fd_open_unix (const gchar *path)
 	addr.sun_family = AF_UNIX;
 	strncpy(addr.sun_path, path, sizeof(addr.sun_path) - 1);
 
-	if (bind(sock, (struct sockaddr *)&addr, sizeof(addr)) < 0)
+	if (bind(sock, (struct sockaddr *) &addr, sizeof(addr)) < 0)
 	{
 		perror("bind");
 		close(sock);
@@ -105,16 +108,18 @@ static int socket_fd_open_unix (const gchar *path)
 	return sock;
 }
 
-static int socket_fd_check_io (int fd, GIOCondition cond)
+static int socket_check_io (int fd, GIOCondition cond)
 {
 	struct timeval timeout;
 	fd_set fds;
 	int flags;
+
 	timeout.tv_sec  = 60;
 	timeout.tv_usec = 0;
 
 	// checking for non-blocking mode
 	flags = fcntl(fd, F_GETFL, 0);
+
 	if (flags < 0)
 	{
 		perror("fcntl");
@@ -128,38 +133,35 @@ static int socket_fd_check_io (int fd, GIOCondition cond)
 	FD_SET(fd, &fds);
 
 	if (cond == G_IO_IN)
-	{
 		select(fd + 1, &fds, NULL, NULL, &timeout);
-	}
 	else
-	{
 		select(fd + 1, NULL, &fds, NULL, &timeout);
-	}
 
 	if (FD_ISSET(fd, &fds))
-	{
 		return 0;
-	}
 	else
 		return -1;
 }
 
-static ssize_t socket_fd_write (int fd, const char *buf, size_t len)
+static ssize_t socket_write (int fd, const char *buf, size_t len)
 {
-	if (socket_fd_check_io(fd, G_IO_OUT) < 0)
+	if (socket_check_io(fd, G_IO_OUT) < 0)
 		return -1;
+
 	return write(fd, buf, len);
 }
 
-static ssize_t socket_fd_write_all (int fd, const char *buf, size_t len)
+static ssize_t socket_write_all (int fd, const char *buf, size_t len)
 {
 	ssize_t n, wrlen = 0;
 
 	while (len)
 	{
-		n = socket_fd_write(fd, buf, len);
+		n = socket_write(fd, buf, len);
+
 		if (n <= 0)
 			return -1;
+
 		len -= n;
 		wrlen += n;
 		buf += n;
@@ -168,90 +170,105 @@ static ssize_t socket_fd_write_all (int fd, const char *buf, size_t len)
 	return wrlen;
 }
 
-static ssize_t socket_fd_recv (int fd, char *buf, size_t len, int flags)
+static ssize_t socket_recv (int fd, char *buf, size_t len, int flags)
 {
-	if (socket_fd_check_io(fd, G_IO_IN) < 0)
+	if (socket_check_io(fd, G_IO_IN) < 0)
 		return -1;
 
 	return recv(fd, buf, len, flags);
 }
 
-static ssize_t socket_fd_read (int fd, char *buf, size_t len)
+static ssize_t socket_read (int fd, char *buf, size_t len)
 {
-	if (socket_fd_check_io(fd, G_IO_IN) < 0)
+	if (socket_check_io(fd, G_IO_IN) < 0)
 		return -1;
+
 	return read(fd, buf, len);
 }
 
-static ptrdiff_t socket_fd_gets (int fd, char *buf, size_t len)
+static ptrdiff_t socket_gets (int fd, char *buf, size_t len)
 {
-	char *newline, *bp = buf;
+	char *bp = buf, *newline;
 	ssize_t n;
 
 	if (len-- <= 1)
 		return -1;
+
 	do
 	{
-		if ((n = socket_fd_recv(fd, bp, len, MSG_PEEK)) <= 0)
+		if ((n = socket_recv(fd, bp, len, MSG_PEEK)) <= 0)
 			return -1;
-		if ((newline = memchr(bp, '\n', n)) != NULL)
+
+		if ((newline = memchr(bp, '\n', n)))
 			n = newline - bp + 1;
-		if ((n = socket_fd_read(fd, bp, n)) < 0)
+
+		if ((n = socket_read(fd, bp, n)) < 0)
 			return -1;
+
 		bp += n;
 		len -= n;
-	} while (! newline && len);
+	}
+	while (!newline && len);
 
-	*bp = '\0';
+	*bp = 0;
+
 	return bp - buf;
 }
 
-int socket_init(int argc, char **argv)
+int socket_init (int argc, char **argv)
 {
 	GdkDisplay *display;
 	int sock;
 
 	display = gdk_display_get_default();
 
-	if (socket_info.fname == NULL)
+	if (!socket_info.fname)
 		socket_info.fname = g_strconcat("/tmp/." PACKAGE "-socket", display ? gdk_display_get_name(display) : ":0", "-", g_get_user_name(), NULL);
 
-	sock = socket_fd_connect_unix(socket_info.fname);
+	sock = socket_connect_unix(socket_info.fname);
+
 	if (sock < 0)
 	{
 		unlink(socket_info.fname);
-		return socket_fd_open_unix(socket_info.fname);
+
+		return socket_open_unix(socket_info.fname);
 	}
-	// remote command mode, here we have another running instance and want to use it
+
+	// remote command mode; we have another running instance that we want to use
 	if (argc > 1)
 	{
 		int i;
 		char *filename;
 
-		socket_fd_write_all(sock, "open\n", 5);
+		socket_write_all(sock, "open\n", 5);
 
-		for(i = 1; i < argc && argv[i] != NULL; i++)
+		for (i = 1; i < argc && argv[i] != NULL; i++)
 		{
 			filename = argv[i];
 
 			if (filename != NULL)
 			{
-				socket_fd_write_all(sock, filename, strlen(filename));
-				socket_fd_write_all(sock, "\n", 1);
+				socket_write_all(sock, filename, strlen(filename));
+				socket_write_all(sock, "\n", 1);
 			}
 		}
-		socket_fd_write_all(sock, ".\n", 2);
+
+		socket_write_all(sock, ".\n", 2);
 	}
+
 	close(sock);
+
 	return -1;
 }
 
-int socket_finalize(void)
+int socket_finalize ()
 {
-	if (socket_info.fd < 0) return -1;
+	if (socket_info.fd < 0)
+		return -1;
 
 	if (socket_info.watch > 0)
 		g_source_remove(socket_info.watch);
+
 	if (socket_info.ioc)
 	{
 		g_io_channel_shutdown(socket_info.ioc, FALSE, NULL);
@@ -261,6 +278,7 @@ int socket_finalize(void)
 
 	unlink(socket_info.fname);
 	g_free(socket_info.fname);
+
 	return 0;
 }
 
@@ -271,24 +289,28 @@ gboolean socket_process_input (GIOChannel *source, GIOCondition condition, gpoin
 	char buf[4096];
 	gchar *buf_to_free;
 	struct sockaddr_in caddr;
-	size_t caddr_len;
-	caddr_len = sizeof(caddr);
+	size_t caddr_len = sizeof(caddr);
 
 	fd = g_io_channel_unix_get_fd(source);
-	sock = accept(fd, (struct sockaddr *)&caddr, &caddr_len);
-	// first get the command
-	if (socket_fd_gets(sock, buf, sizeof(buf)) != -1 && strncmp(buf, "open", 4) == 0)
+	sock = accept(fd, (struct sockaddr *) &caddr, &caddr_len);
+
+	// first, get the command
+	if (socket_gets(sock, buf, sizeof(buf)) != -1 && strncmp(buf, "open", 4) == 0)
 	{
-		while (socket_fd_gets(sock, buf, sizeof(buf)) != -1 && *buf != '.')
+		while (socket_gets(sock, buf, sizeof(buf)) != -1 && *buf != '.')
 		{
-			g_strstrip(buf); // remove \n char
-			buf_to_free = g_strdup (buf);
+			g_strstrip(buf); // remove "\n"
+			buf_to_free = g_strdup(buf);
+
 			if (g_file_test(buf, G_FILE_TEST_IS_REGULAR | G_FILE_TEST_IS_SYMLINK))
-				xa_open_archive (NULL,buf_to_free);
+				xa_open_archive(NULL, buf_to_free);
 		}
-		gtk_window_deiconify (GTK_WINDOW(window));
+
+		gtk_window_deiconify(GTK_WINDOW(window));
 	}
+
 	close(sock);
+
 	return TRUE;
 }
 
