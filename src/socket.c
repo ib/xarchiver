@@ -230,8 +230,9 @@ int socket_init (int argc, char **argv)
 	if (sock < 0)
 	{
 		unlink(socket_info.fname);
+		socket_info.fd = socket_open_unix(socket_info.fname);
 
-		return socket_open_unix(socket_info.fname);
+		return socket_info.fd;
 	}
 
 	// remote command mode; we have another running instance that we want to use
@@ -258,7 +259,7 @@ int socket_init (int argc, char **argv)
 
 	close(sock);
 
-	return -1;
+	return SOCKET_EXISTS;
 }
 
 int socket_finalize ()

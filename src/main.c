@@ -1541,12 +1541,10 @@ leave:
 	else
 	{
 #ifdef HAVE_SOCKET
-		socket_info.fd = socket_init(argc, argv);
-
-		if (socket_info.fd < 0)
+		if (socket_init(argc, argv) == SOCKET_EXISTS)
 		{
-			/* socket already exists; filenames were sent to first instance, so quit */
 			if (argc > 1)
+				/* filenames were sent to first instance, so quit */
 				return EXIT_SUCCESS;
 		}
 #endif

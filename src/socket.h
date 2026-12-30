@@ -24,6 +24,8 @@
 
 #include <glib.h>
 
+enum { SOCKET_EXISTS = -2 };
+
 typedef struct
 {
 	gchar *fname;
