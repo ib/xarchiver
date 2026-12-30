@@ -206,7 +206,7 @@ static gint socket_fd_gets (int fd, gchar *buf, gint len)
 	return bp - buf;
 }
 
-int socket_init(gint argc, gchar **argv)
+int socket_init(int argc, char **argv)
 {
 	GdkDisplay *display;
 	int sock;

@@ -35,7 +35,7 @@ typedef struct
 extern socket_info_t socket_info;
 
 gint socket_finalize();
-int socket_init(gint, gchar **);
+int socket_init(int, char **);
 gboolean socket_lock_input_cb(GIOChannel *, GIOCondition, gpointer);
 
 #endif
