@@ -1283,9 +1283,6 @@ int main (int argc, char *argv[])
 	textdomain (GETTEXT_PACKAGE);
 #endif
 
-#ifdef HAVE_SOCKET
-	socket_info.fd = -1;
-#endif
 	gtk_init_with_args(&argc, &argv, _("[ARCHIVE]"), entries, GETTEXT_PACKAGE, &cli_error);
 
 	if ( cli_error != NULL )

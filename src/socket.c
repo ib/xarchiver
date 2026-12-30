@@ -34,7 +34,7 @@
 #include <sys/un.h>
 #include "window.h"
 
-socket_info_t socket_info;
+socket_info_t socket_info = { .fd = -1 };
 
 /* (Unix domain) socket support; taken from Geany */
 
