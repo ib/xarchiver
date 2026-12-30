@@ -1548,9 +1548,9 @@ leave:
 
 		if (socket_info.fd < 0)
 		{
-			/* Socket exists; filenames were sent to first instance, so quit */
+			/* socket already exists; filenames were sent to first instance, so quit */
 			if (argc > 1)
-				return 0;
+				return EXIT_SUCCESS;
 		}
 #endif
 		xa_main_window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
