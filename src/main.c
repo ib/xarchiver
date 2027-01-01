@@ -1578,27 +1578,32 @@ leave:
 			for (i = 1; i < argc; i++)
 			{
 				gchar *dummy;
-				if (g_str_has_prefix(argv[i], "file://") == TRUE)
-					dummy = g_strdup(argv[i]+6);
+
+				if (g_str_has_prefix(argv[i], "file://"))
+					dummy = g_strdup(argv[i] + 6);
 				else
 					dummy = g_strdup(argv[i]);
 
-				current_open_directory = g_path_get_dirname (dummy);
-				if (strcmp(current_open_directory,"..") == 0)
+				current_open_directory = g_path_get_dirname(dummy);
+
+				if (strcmp(current_open_directory, "..") == 0)
 				{
-					g_free (current_open_directory);
+					g_free(current_open_directory);
 					current_open_directory = g_get_current_dir();
 				}
-				xa_open_archive (NULL,dummy);
+
+				xa_open_archive(NULL, dummy);
 			}
 		}
-		#ifdef HAVE_SOCKET
+
+#ifdef HAVE_SOCKET
 		if (socket_info.fd > 0)
 		{
 			socket_info.ioc = g_io_channel_unix_new(socket_info.fd);
 			socket_info.watch = g_io_add_watch(socket_info.ioc, G_IO_IN | G_IO_ERR, socket_process_input, xa_main_window);
 		}
-		#endif
+#endif
+
 		gtk_main ();
 
 		result = EXIT_SUCCESS;
