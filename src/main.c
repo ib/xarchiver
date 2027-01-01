@@ -1577,19 +1577,19 @@ leave:
 		{
 			for (i = 1; i < argc; i++)
 			{
-			gchar *dummy;
-			if (g_str_has_prefix(argv[i], "file://") == TRUE)
-				dummy = g_strdup(argv[i]+6);
-			else
-				dummy = g_strdup(argv[i]);
+				gchar *dummy;
+				if (g_str_has_prefix(argv[i], "file://") == TRUE)
+					dummy = g_strdup(argv[i]+6);
+				else
+					dummy = g_strdup(argv[i]);
 
-			current_open_directory = g_path_get_dirname (dummy);
-			if (strcmp(current_open_directory,"..") == 0)
-			{
-				g_free (current_open_directory);
-				current_open_directory = g_get_current_dir();
-			}
-			xa_open_archive (NULL,dummy);
+				current_open_directory = g_path_get_dirname (dummy);
+				if (strcmp(current_open_directory,"..") == 0)
+				{
+					g_free (current_open_directory);
+					current_open_directory = g_get_current_dir();
+				}
+				xa_open_archive (NULL,dummy);
 			}
 		}
 		#ifdef HAVE_SOCKET
