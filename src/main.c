@@ -1584,13 +1584,8 @@ leave:
 				else
 					fpath = g_strdup(argv[i]);
 
-				current_open_directory = g_path_get_dirname(fpath);
-
-				if (strcmp(current_open_directory, "..") == 0)
-				{
-					g_free(current_open_directory);
-					current_open_directory = g_get_current_dir();
-				}
+				if (!current_open_directory)
+					current_open_directory = g_path_get_dirname(fpath);
 
 				xa_open_archive(NULL, fpath);
 			}
