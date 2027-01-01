@@ -1572,14 +1572,16 @@ leave:
 		gtk_label_set_text(GTK_LABEL(total_label),_("Select \"New\" to create or \"Open\" to open an archive"));
 		gtk_widget_show (xa_main_window);
 
-		/* This to open the archive from the command line */
-		if ( argc == 2 )
+		/* open archives from the command line */
+		if (argc > 1)
 		{
+			for (i = 1; i < argc; i++)
+			{
 			gchar *dummy;
-			if (g_str_has_prefix(argv[1], "file://") == TRUE)
-				dummy = g_strdup(argv[1]+6);
+			if (g_str_has_prefix(argv[i], "file://") == TRUE)
+				dummy = g_strdup(argv[i]+6);
 			else
-				dummy = g_strdup(argv[1]);
+				dummy = g_strdup(argv[i]);
 
 			current_open_directory = g_path_get_dirname (dummy);
 			if (strcmp(current_open_directory,"..") == 0)
@@ -1588,6 +1590,7 @@ leave:
 				current_open_directory = g_get_current_dir();
 			}
 			xa_open_archive (NULL,dummy);
+			}
 		}
 		#ifdef HAVE_SOCKET
 		if (socket_info.fd > 0)
