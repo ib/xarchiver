@@ -1577,14 +1577,14 @@ leave:
 		{
 			for (i = 1; i < argc; i++)
 			{
-				gchar *dummy;
+				gchar *fpath;
 
 				if (g_str_has_prefix(argv[i], "file://"))
-					dummy = g_strdup(argv[i] + 6);
+					fpath = g_strdup(argv[i] + 6);
 				else
-					dummy = g_strdup(argv[i]);
+					fpath = g_strdup(argv[i]);
 
-				current_open_directory = g_path_get_dirname(dummy);
+				current_open_directory = g_path_get_dirname(fpath);
 
 				if (strcmp(current_open_directory, "..") == 0)
 				{
@@ -1592,7 +1592,7 @@ leave:
 					current_open_directory = g_get_current_dir();
 				}
 
-				xa_open_archive(NULL, dummy);
+				xa_open_archive(NULL, fpath);
 			}
 		}
 
